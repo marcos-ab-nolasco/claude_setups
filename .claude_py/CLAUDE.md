@@ -1,6 +1,7 @@
 ## Core Principles
 Focus on these in all code:
 - Type safety (mypy strict)
+- TDD (RED-GREEN-REFACTOR) whenever possible
 - Observability & error handling
 - Automated tests (pytest)
 - Readability & maintainability

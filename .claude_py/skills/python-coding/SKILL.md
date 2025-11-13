@@ -42,3 +42,16 @@ description: Core Python standards - type safety, async patterns, naming, error 
 - **f-strings**: For string formatting
 - **Pathlib**: For file paths (not string concatenation)
 - **Dataclasses/Pydantic**: For structured data
+
+## Design Principles
+- **SOLID**: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion
+- **DRY**: Don't repeat yourself - extract common logic
+- **KISS**: Keep it simple - avoid premature optimization and unnecessary abstraction
+- **YAGNI**: You aren't gonna need it - build what's needed now
+
+## Security Checklist
+- **Input validation**: Use Pydantic models, validate all user input
+- **SQL injection**: Use ORMs/query builders, never raw SQL with string interpolation
+- **XSS prevention**: Sanitize output, use templating engines that auto-escape
+- **Secrets**: Use environment variables, never hardcode credentials
+- **Dependencies**: Keep updated, audit for vulnerabilities (pip-audit)

@@ -72,3 +72,17 @@ async def test_create_user(client: AsyncClient):
 - **Connection pooling**: Properly configured DB pools
 - **Response models**: Use `response_model_exclude_unset`
 - **Pagination**: Limit/offset or cursor-based
+
+## Database Optimization
+- **Indexes**: Add indexes on frequently queried fields (WHERE, JOIN, ORDER BY)
+- **Query optimization**: Use select_in_load/joined_load for relationships, avoid N+1 queries
+- **Connection pool**: Configure min/max pool size based on load
+- **Query analysis**: Use EXPLAIN to identify slow queries
+- **Batch operations**: Use bulk_insert/bulk_update for multiple records
+
+## Caching Strategies
+- **Redis**: For session data, rate limiting, distributed cache
+- **In-memory**: functools.lru_cache for pure functions, expensive computations
+- **Response caching**: Cache-Control headers for static/semi-static data
+- **Cache invalidation**: Clear cache on writes, use TTL for time-sensitive data
+- **Cache keys**: Descriptive, namespaced (e.g., `user:123:profile`)
