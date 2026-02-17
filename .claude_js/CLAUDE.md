@@ -1,15 +1,17 @@
 ## Git Workflow
-- Do not include "Claude Code" in commit messages
+- Conventional commits (feat, fix, refactor, docs, test, chore)
+- Subjects: max 72 chars, imperative mood
+- No "Claude Code" in messages
 
-## Important Concepts
-Focus on these principles in all code:
-- e2e type-safety
-- error monitoring/observability
-- automated tests
-- readability/maintainability
+## Principles
+- E2E type-safety (API → DB → UI)
+- Observability and error monitoring
+- Automated tests (behavior, not implementation)
+- Readability over cleverness
 
-All detailed coding guidelines are in the skills:
-- Use `coding-guidelines` skill for programming standards
-- Use `planning` skill for architecture decisions
-- Use `review-changes` skill for code reviews
-- Use `writing` skill for documentation and commit messages
+## Skills
+- `software-engineering` for core engineering principles
+- `typescript` for TypeScript standards
+- `react-nextjs` for React 19 / Next.js patterns
+- `reviewing-code` for code reviews
+- `writing` for documentation and commit messages

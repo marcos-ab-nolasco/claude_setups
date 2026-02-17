@@ -1,13 +1,21 @@
-## Core Principles
-Focus on these in all code:
-- Type safety (mypy strict)
-- TDD (RED-GREEN-REFACTOR) whenever possible
-- Observability & error handling
-- Automated tests (pytest)
-- Readability & maintainability
+## Git Workflow
+- Conventional commits (feat, fix, refactor, docs, test, chore)
+- Subjects: max 72 chars, imperative mood
+- No "Claude Code" in messages
 
-## Specialized Skills
-- Use `python-coding` for core Python standards
-- Use `fastapi-patterns` for API development
-- Use `langchain-agentic` for RAG/agent systems
-- Use `event-driven-arch` for async & messaging patterns
+## Principles
+- Type safety (mypy strict, no Any)
+- TDD (RED-GREEN-REFACTOR-CONNECT) whenever possible
+- Observability and structured error handling
+- Automated tests (pytest, behavior-focused)
+- Readability over cleverness
+
+## Skills
+- `software-engineering` for core principles
+- `python-coding` for Python standards
+- `fastapi-patterns` for API development
+- `langchain-agentic` for RAG/agent systems
+- `event-driven-arch` for async and messaging
+- `tdd-workflow` for test-driven development
+- `reviewing-code` for code reviews
+- `writing` for documentation and commit messages

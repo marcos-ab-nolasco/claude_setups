@@ -1,47 +1,51 @@
 ---
-description: Create and open a pull request with comprehensive summary and test plan
-argument-hint: [pr title] 
+description: Commit, push, and create a pull request
+argument-hint: [pr title]
+disable-model-invocation: true
 allowed-tools: Bash(git:*), Bash(gh:*)
 ---
 
 # Open Pull Request
 
-Create and open a pull request: $ARGUMENTS
+Create PR: $ARGUMENTS
 
-## Process:
-1. **Pre-flight Checks**
-   - Verify current branch state and commits
-   - Check if remote branch exists and is up to date
-   - Review all changes that will be included in the PR
+## Process
 
-2. **Change Analysis**
-   - Analyze all commits since branch diverged from main
-   - Identify the scope and impact of changes
-   - Ensure changes align with the intended feature/fix
+### 1. Pre-flight
+```bash
+git status
+git log --oneline main..HEAD
+git diff main...HEAD --stat
+```
 
-3. **Push to Remote**
-   - Push current branch to remote repository
-   - Set up tracking if needed
+### 2. Commit Changes
+If there are uncommitted changes:
+```bash
+git add -A
+git commit -m "<type>: <description>"
+```
+Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`
 
-4. **PR Creation**
-   - Draft comprehensive PR title and description
-   - Include summary of changes and their purpose
-   - Add test plan with specific steps to verify functionality
-   - Reference any related issues or tickets
+### 3. Push Branch
+```bash
+git push -u origin HEAD
+```
 
-5. **PR Body Format:**
-   ```
-   ## Summary
-   - [Brief bullet points of main changes]
-   
-   ## Test Plan
-   - [Specific steps to test the changes]
-   - [Edge cases covered]
-   - [Regression testing performed]
-   
-   ## Additional Notes
-   - [Any deployment considerations]
-   - [Breaking changes if any]
-   ```
+### 4. Create PR
+```bash
+gh pr create --title "<title>" --body "$(cat <<'EOF'
+## Summary
+- [Main change 1]
+- [Main change 2]
 
-The PR will be opened automatically and the URL will be provided for review.
+## Test Plan
+- [ ] [How to verify change 1]
+- [ ] [How to verify change 2]
+
+## Notes
+[Any deployment or migration notes]
+EOF
+)"
+```
+
+Return the PR URL.
