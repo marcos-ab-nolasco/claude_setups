@@ -47,12 +47,39 @@ For multi-step tasks, state a brief plan with explicit verify steps:
 - Automated tests (behavior, not implementation)
 - Readability over cleverness
 
+## Python Patterns
+Types: mypy strict, full hints, no `Any`, Pydantic for validation/serial.
+Async: all I/O async, `async with` resources, no blocking in async ctx.
+Errors: custom exceptions w/ ctx (user_id, req_id), structured log, never suppress.
+Fns: <50 lines, single resp, early return, named constants. Tools: ruff, mypy --strict.
+
+FastAPI: routers+prefix, `Depends()` auth/DB/services, lifespan startup/shutdown.
+DB: select_in_load/joined_load (no N+1), pool min/max, batch bulk ops.
+Cache: Redis sessions/rate-limit, `lru_cache` pure fns, namespaced keys (`user:123:profile`), TTL.
+Test: async TestClient, fixtures DB/auth, test happy+error paths.
+
+## Next-TS Patterns
+Server Components default → `'use client'` only: state/effects/browser APIs.
+React 19: `use`, `useTransition`, `startTransition`, promises as props.
+Data: React Query client-side, Server Actions mutations, no `useEffect` for fetch.
+Loading: `<Suspense>`+`useSuspenseQuery` over `isLoading`. Error boundaries+retry.
+Components: pure, no consts/fns inside body. Cache keys via enum, no magic strings.
+
+TS: strict, never `any`/`as`, E2E types (API→DB→UI), infer when possible.
+Exports: named only, no default exports, no index re-exports. Types > interfaces, close to usage.
+Style: `SNAKE_CAPS` consts, `camelCase` fns, `kebab-case` files. Early return > nested if. Hashmaps > switch.
+Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` not `userList`).
+
 ## Skills
 ### Shared
-- `software-engineering`, `reviewing-code`, `writing`, `tdd-workflow`
+- `reviewing-code`, `tdd`
+- `diagnose` — debug loop (reproduce → hypothesise → fix → regression-test)
+- `grill-with-docs` — alinha plano + constrói CONTEXT.md e ADRs inline
+- `grill-me` — entrevista rápida sobre um plano (sem docs)
+- `improve-codebase-architecture` — encontra oportunidades de refactor/aprofundamento
+- `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
+- `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
+- `write-a-skill` — cria novas skills com estrutura correta
 
 ### Backend (Python/FastAPI)
-- `python-coding`, `fastapi-patterns`, `langchain-agentic`, `event-driven-arch`
-
-### Frontend (Next.js/TypeScript)
-- `typescript`, `react-nextjs`
+- `langchain-agentic`, `event-driven-arch`

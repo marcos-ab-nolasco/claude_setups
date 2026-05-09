@@ -23,7 +23,7 @@ git checkout -b feat/<feature-name>
 - Plan for type-safety (mypy strict)
 
 ### 3. Implementation
-Apply `python-coding` and `fastapi-patterns` skills:
+Follow Python Patterns in CLAUDE.md:
 - Full type hints, no `Any`
 - Pydantic models for validation
 - Async for all I/O

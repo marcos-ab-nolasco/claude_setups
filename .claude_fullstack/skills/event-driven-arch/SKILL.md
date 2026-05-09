@@ -1,7 +1,6 @@
 ---
 name: event-driven-arch
 description: Event-driven architecture — event design, handlers, reliability.
-user-invocable: false
 ---
 
 # Event-Driven Architecture

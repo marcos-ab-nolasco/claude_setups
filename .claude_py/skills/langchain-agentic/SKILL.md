@@ -1,7 +1,6 @@
 ---
 name: langchain-agentic
 description: LangChain patterns for RAG, agents, chains, and tools.
-user-invocable: false
 ---
 
 # LangChain Agentic Patterns

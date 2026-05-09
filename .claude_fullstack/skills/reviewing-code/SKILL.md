@@ -1,6 +1,6 @@
 ---
 name: reviewing-code
-description: Fullstack review — Python + TypeScript checklists + cross-stack alignment.
+description: Fullstack review — Python + TypeScript checklists + cross-stack alignment. Use when reviewing code, checking a PR, auditing changes, or user says "review this", "check this code", "looks good?", "LGTM?".
 ---
 
 # Code Review Standards (Fullstack)

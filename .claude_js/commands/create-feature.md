@@ -23,7 +23,7 @@ git checkout -b feat/<feature-name>
 - Plan for e2e type-safety
 
 ### 3. Implementation
-Apply `typescript` and `react-nextjs` skills:
+Follow Next-TS Patterns in CLAUDE.md:
 - Descriptive names, early returns, no `any`
 - React Query for data, Suspense + Error Boundaries
 - Components pure (no constants inside)

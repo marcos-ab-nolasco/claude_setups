@@ -1,6 +1,6 @@
 ---
 name: reviewing-code
-description: Code review checklist and output format. Use when reviewing PRs, commits, or diffs.
+description: Code review checklist and output format. Use when reviewing PRs, commits, or diffs, or user says "review this", "check this code", "looks good?", "LGTM?".
 ---
 
 # Code Review Standards
