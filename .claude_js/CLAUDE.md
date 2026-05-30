@@ -59,7 +59,12 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 - `grill-with-docs` — alinha plano + constrói CONTEXT.md e ADRs inline
 - `grill-me` — entrevista rápida sobre um plano (sem docs)
 - `improve-codebase-architecture` — encontra oportunidades de refactor/aprofundamento
+- `improve-code-arch-w-html` — idem, mas gera relatório HTML (Tailwind + Mermaid, diagramas before/after)
 - `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
 - `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
 - `write-a-skill` — cria novas skills com estrutura correta
 - `handoff` — compacta a conversa atual em doc de handoff para outro agente continuar
+
+### Workflow (opcional)
+- `to-prd` — sintetiza um PRD do contexto atual em `docs/issues/` (markdown local)
+- `to-issues` — quebra um PRD/plano em issues tracer-bullet em `docs/issues/`
