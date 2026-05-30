@@ -80,6 +80,7 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 - `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
 - `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
 - `write-a-skill` — cria novas skills com estrutura correta
+- `handoff` — compacta a conversa atual em doc de handoff para outro agente continuar
 
 ### Backend (Python/FastAPI)
 - `langchain-agentic`, `event-driven-arch`
