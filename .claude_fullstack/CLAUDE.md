@@ -82,6 +82,7 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 - `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
 - `write-a-skill` — cria novas skills com estrutura correta
 - `handoff` — compacta a conversa atual em doc de handoff para outro agente continuar
+- `teach` — ensina um tópico de forma stateful (missões, lições HTML, registros de aprendizado)
 
 ### Workflow (opcional)
 - `to-prd` — sintetiza um PRD do contexto atual em `docs/issues/` (markdown local)
