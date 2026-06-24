@@ -67,10 +67,11 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 ### Shared
 - `reviewing-code`
 - `tdd` — red-green-refactor; delega design de interface ao `/codebase-design`
-- `diagnose` — debug loop (reproduce → hypothesise → fix → regression-test)
+- `diagnose` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)
+- `resolving-merge-conflicts` — resolve um merge/rebase em andamento (preserva ambas intenções, roda checks, finaliza)
 - `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
 - `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
-- `write-a-skill` — cria novas skills com estrutura correta
+- `writing-great-skills` — referência p/ escrever/editar skills (vocabulário + princípios; caça no-ops na frase)
 - `handoff` — compacta a conversa atual em doc de handoff para outro agente continuar
 - `teach` — ensina um tópico de forma stateful (missões, lições HTML, registros de aprendizado)
 
