@@ -53,13 +53,21 @@ Cache: Redis sessions/rate-limit, `lru_cache` pure fns, namespaced keys (`user:1
 Test: async TestClient, fixtures DB/auth, test happy+error paths.
 
 ## Skills
+### Design & arquitetura (vocabulário compartilhado)
+- `codebase-design` — vocabulário de deep modules (module, interface, depth, seam, adapter, leverage, locality) + princípios de design testável
+- `domain-modeling` — constrói/afia o modelo de domínio: glossário em `CONTEXT.md` e ADRs em `docs/adr/`, inline
+- `improve-codebase-architecture` — acha oportunidades de aprofundamento → relatório HTML (Tailwind + Mermaid, before/after); delega a `/codebase-design` + `/domain-modeling` [espelho do Matt Pocock; user-invoked]
+- `improve-code-arch-md` — idem, mas saída em lista markdown (sem HTML, self-contained); variante nossa
+
+### Grilling
+- `grilling` — loop de entrevista compartilhado (model-invoked; usado pelos dois abaixo)
+- `grill-me` — roda um `/grilling` (user-invoked)
+- `grill-with-docs` — roda um `/grilling` usando `/domain-modeling` (user-invoked)
+
 ### Shared
-- `reviewing-code`, `tdd`
+- `reviewing-code`
+- `tdd` — red-green-refactor; delega design de interface ao `/codebase-design`
 - `diagnose` — debug loop (reproduce → hypothesise → fix → regression-test)
-- `grill-with-docs` — alinha plano + constrói CONTEXT.md e ADRs inline
-- `grill-me` — entrevista rápida sobre um plano (sem docs)
-- `improve-codebase-architecture` — encontra oportunidades de refactor/aprofundamento
-- `improve-code-arch-w-html` — idem, mas gera relatório HTML (Tailwind + Mermaid, diagramas before/after)
 - `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
 - `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
 - `write-a-skill` — cria novas skills com estrutura correta
