@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+#
+# build.sh — assemble the .claude_* config trees from the single source in src/.
+#
+# src/ is the ONLY place to edit. The .claude_py / .claude_js / .claude_fullstack
+# trees are GENERATED artifacts (committed so `cp -r .claude_py ~/.claude` keeps
+# working). Never hand-edit a generated tree — edit src/ and re-run this script.
+#
+# Layers (see src/): _core is shared by all; later layers override earlier ones
+# per-file (e.g. _fs/commands/open-pr.md overrides the _core copy for fullstack).
+#
+#   py        = _core + _backend + _py
+#   js        = _core + _js
+#   fullstack = _core + _backend + _fs
+#
+# Usage:
+#   ./build.sh                 regenerate all three committed trees
+#   ./build.sh <stack> <out>   assemble one stack into <out> (used by setup-claude)
+#                              stack ∈ {py, js, fullstack}
+#   ./build.sh --check         build to temp dirs, diff vs committed trees;
+#                              exit 1 on any drift (source of truth guard)
+#
+set -euo pipefail
+cd "$(dirname "$0")"
+
+SRC=src
+MANAGED=(skills commands agents songs settings.json CLAUDE.md)  # build owns these
+
+layers_for() {
+  case "$1" in
+    py)        echo "_core _backend _py" ;;
+    js)        echo "_core _js" ;;
+    fullstack) echo "_core _backend _fs" ;;
+    *) echo "unknown stack: $1" >&2; return 1 ;;
+  esac
+}
+
+tree_for() {
+  case "$1" in
+    py)        echo ".claude_py" ;;
+    js)        echo ".claude_js" ;;
+    fullstack) echo ".claude_fullstack" ;;
+    *) return 1 ;;
+  esac
+}
+
+# assemble <stack> <outdir>
+assemble() {
+  local stack="$1" out="$2" layer
+  mkdir -p "$out"
+  for m in "${MANAGED[@]}"; do rm -rf "${out:?}/$m"; done
+  for layer in $(layers_for "$stack"); do
+    cp -rf "$SRC/$layer/." "$out/"
+  done
+}
+
+if [[ "${1:-}" == "--check" ]]; then
+  rc=0
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  for stack in py js fullstack; do
+    out="$tmp/$(tree_for "$stack")"
+    assemble "$stack" "$out"
+    if ! diff -rq "$(tree_for "$stack")" "$out" >/dev/null 2>&1; then
+      echo "DRIFT: $(tree_for "$stack") differs from src/ build:"
+      diff -rq "$(tree_for "$stack")" "$out" || true
+      rc=1
+    else
+      echo "ok: $(tree_for "$stack") matches src/"
+    fi
+  done
+  exit $rc
+fi
+
+if [[ -n "${1:-}" && -n "${2:-}" ]]; then
+  assemble "$1" "$2"
+  echo "assembled '$1' into $2"
+  exit 0
+fi
+
+# default: regenerate all three committed trees
+for stack in py js fullstack; do
+  assemble "$stack" "$(tree_for "$stack")"
+  echo "built $(tree_for "$stack")"
+done
