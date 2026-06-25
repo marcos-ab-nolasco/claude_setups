@@ -35,6 +35,17 @@ layers_for() {
   esac
 }
 
+# CLAUDE.md is one file, so it is assembled by concatenating ordered fragments
+# from src/claude/ (shared blocks stored once; stack-specific under py/js/fs/).
+claude_frags_for() {
+  case "$1" in
+    py)        echo "py/git-workflow behavior py/principles python-patterns skills-common py/skills-tail" ;;
+    js)        echo "js/git-workflow behavior js/principles nextts-patterns skills-common" ;;
+    fullstack) echo "fs/project-structure fs/git-workflow behavior fs/principles python-patterns nextts-patterns skills-common fs/skills-tail" ;;
+    *) return 1 ;;
+  esac
+}
+
 tree_for() {
   case "$1" in
     py)        echo ".claude_py" ;;
@@ -51,6 +62,11 @@ assemble() {
   for m in "${MANAGED[@]}"; do rm -rf "${out:?}/$m"; done
   for layer in $(layers_for "$stack"); do
     cp -rf "$SRC/$layer/." "$out/"
+  done
+  local frag
+  : > "$out/CLAUDE.md"
+  for frag in $(claude_frags_for "$stack"); do
+    cat "$SRC/claude/$frag.md" >> "$out/CLAUDE.md"
   done
 }
 
