@@ -106,36 +106,56 @@ Preserva customizações existentes. Sincroniza skills contra um build fresco de
 
 ### U1. Detectar stack base
 
+**Detecte pelo conteúdo real do projeto E pelo corpo do CLAUDE.md — nunca pelos
+dirs de `skills/`** (um `fullstack` sem as backend skills opcionais é
+indistinguível de `js` olhando só `skills/`).
+
 ```bash
-ls <target>/.claude/skills/
+# sinais de backend (Python)
+ls <target>/pyproject.toml <target>/requirements*.txt <target>/setup.py 2>/dev/null
+find <target> -maxdepth 2 -name '*.py' -not -path '*/.*' 2>/dev/null | head -1
+grep -cE '^## Python Patterns' <target>/.claude/CLAUDE.md
+
+# sinais de frontend (Next/TS)
+ls <target>/package.json <target>/tsconfig.json <target>/next.config.* 2>/dev/null
+grep -cE '^## Next-TS Patterns' <target>/.claude/CLAUDE.md
 ```
 
-- Tem `event-driven-arch` ou `langchain-agentic` → `py` ou `fullstack` (se ambíguo, perguntar)
-- Não tem nenhuma das duas → `js`
+- Sinais de backend **e** frontend → `fullstack`
+- Só backend → `py` · só frontend → `js`
+- Inconclusivo / conflitante → perguntar ao usuário (single-select Python/JS/Fullstack).
 
-### U2. Montar referência fresca e comparar
+### U2. Montar referência fresca e comparar (CONTEÚDO, não só nomes)
 
 ```bash
 ./build.sh <stack> /tmp/setup-claude-ref
-diff <(ls /tmp/setup-claude-ref/skills) <(ls <target>/.claude/skills)
+# diff recursivo de conteúdo — pega skills presentes em ambos com SKILL.md
+# divergente ou .md órfãos (ex.: arquivos que migraram pra outra skill).
+diff -rq /tmp/setup-claude-ref/skills <target>/.claude/skills
 ```
 
-Apresentar ao usuário:
-- **Novas** (na referência, não no projeto)
-- **Removidas** (no projeto, não na referência)
-- **Presentes** em ambos: não tocar
+Comparar **nomes** só por nomes engana: skills presentes nos dois lados podem ter
+conteúdo divergente. Categorizar o output do `diff -rq` em:
+- **Novas** — "Only in /tmp/.../skills" (na referência, não no projeto)
+- **Removidas** — "Only in <target>/..." no nível de skill (dir inteiro só no projeto)
+- **Com drift** — "Files ... differ" ou `.md` órfãos dentro de uma skill presente nos dois
+- **Idênticas** — não aparecem no diff: não tocar
 
 ### U3. Confirmar ações
 
 AskUserQuestion (multi-select):
 - **Skills novas — adicionar?**
 - **Skills ausentes da referência — remover?**
+- **Skills com drift de conteúdo — atualizar pra versão atual?** (substitui o dir
+  inteiro: atualiza SKILL.md e remove `.md` órfãos que migraram pra outras skills)
 
 ### U4. Executar
 
 ```bash
 cp -r /tmp/setup-claude-ref/skills/<skill> <target>/.claude/skills/<skill>   # adicionar
 rm -rf <target>/.claude/skills/<skill>                                       # remover
+rm -rf <target>/.claude/skills/<skill> && \
+  cp -r /tmp/setup-claude-ref/skills/<skill> <target>/.claude/skills/<skill> # atualizar (drift)
 ```
 
 Usar Edit tool para atualizar as referências de skills no `<target>/.claude/CLAUDE.md`
@@ -143,4 +163,5 @@ Usar Edit tool para atualizar as referências de skills no `<target>/.claude/CLA
 
 ### U5. Confirmar
 
-Reportar: skills adicionadas, skills removidas, CLAUDE.md atualizado.
+Reportar: skills adicionadas, removidas, atualizadas (drift), e CLAUDE.md atualizado.
+Rodar `diff -rq` de novo pra confirmar sync completo (ignorando opcionais não-selecionadas).
