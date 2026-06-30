@@ -18,10 +18,11 @@ assembla `_core` + overlays na hora, então a config gerada é sempre fresca.
 | Python / FastAPI | `py` |
 | JavaScript / TypeScript / Next.js | `js` |
 | Fullstack (Python + Next.js) | `fullstack` |
+| Infra / observability (Docker Compose, Prometheus, Grafana, Alloy, Nginx — sem código de app) | `infra` |
 
 Skills opcionais (sempre presentes no build; removidas se não selecionadas):
 `to-prd`, `to-issues` (todos os stacks) · `langchain-agentic`, `event-driven-arch`
-(só `py`/`fullstack`).
+(só `py`/`fullstack`). O stack `infra` não tem skills opcionais de backend.
 
 ## Workflow
 
@@ -61,7 +62,9 @@ ls -d <target>/.claude 2>/dev/null
 
 ### N1. Tipo de projeto
 
-AskUserQuestion (single-select): Python / JS / Fullstack → define `stack`.
+AskUserQuestion (single-select): Python / JS / Fullstack / Infra → define `stack`.
+Sinal de `infra`: repo de config (Docker Compose + YAML de observabilidade) sem
+manifest de linguagem (`pyproject.toml`/`package.json`/etc.).
 
 ### N2. Skills opcionais
 
@@ -69,7 +72,7 @@ AskUserQuestion (multi-select, **todos os tipos**) — workflow PRD→issues em 
 - PRD a partir do contexto atual (`to-prd`)
 - Quebrar plano/PRD em issues tracer-bullet (`to-issues`)
 
-AskUserQuestion (multi-select, skip se `js`) — Python ou Fullstack:
+AskUserQuestion (multi-select, skip se `js` ou `infra`) — Python ou Fullstack:
 - LangChain / RAG / agents (`langchain-agentic`)
 - Event-driven architecture (`event-driven-arch`)
 
@@ -119,11 +122,17 @@ grep -cE '^## Python Patterns' <target>/.claude/CLAUDE.md
 # sinais de frontend (Next/TS)
 ls <target>/package.json <target>/tsconfig.json <target>/next.config.* 2>/dev/null
 grep -cE '^## Next-TS Patterns' <target>/.claude/CLAUDE.md
+
+# sinais de infra (Docker/observability, sem manifest de linguagem)
+ls <target>/docker-compose.y*ml <target>/compose.y*ml 2>/dev/null
+find <target> -maxdepth 2 \( -name '*.alloy' -o -iname 'prometheus*.y*ml' -o -iname 'alertmanager*.y*ml' \) -not -path '*/.*' 2>/dev/null | head -1
+grep -cE '^## Infra Patterns' <target>/.claude/CLAUDE.md
 ```
 
+- Sinais de infra (compose/observability) **sem** manifest de linguagem → `infra`
 - Sinais de backend **e** frontend → `fullstack`
 - Só backend → `py` · só frontend → `js`
-- Inconclusivo / conflitante → perguntar ao usuário (single-select Python/JS/Fullstack).
+- Inconclusivo / conflitante → perguntar ao usuário (single-select Python/JS/Fullstack/Infra).
 
 ### U2. Montar referência fresca e comparar (CONTEÚDO, não só nomes)
 

@@ -1,0 +1,83 @@
+## Git Workflow
+- Conventional commits (feat, fix, refactor, docs, test, chore)
+- Subjects: max 72 chars, imperative mood
+- No "Claude Code" in messages
+## Behavior
+
+### Think Before Coding
+- State assumptions explicitly before implementing. If uncertain, ask.
+- If multiple interpretations exist, present them — don't pick silently.
+- If something is unclear, stop. Name what's confusing. Ask.
+- If a simpler approach exists, say so. Push back when warranted.
+
+### Simplicity First
+- Write the minimum code that solves the problem. Nothing speculative.
+- No abstractions for single-use code.
+- No features, configurability, or error handling that wasn't requested.
+- If you wrote 200 lines and it could be 50, rewrite it.
+
+### Surgical Changes
+- Touch only what the task requires. Don't improve adjacent code.
+- Match existing style, even if you'd do it differently.
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't delete pre-existing dead code unless asked — mention it instead.
+
+### Goal-Driven Execution
+Transform tasks into verifiable goals before starting:
+- "Add validation" → write tests for invalid inputs, then make them pass
+- "Fix the bug" → write a test that reproduces it, then make it pass
+
+For multi-step tasks, state a brief plan with explicit verify steps:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+```
+
+## Principles
+- Declarative & idempotent — re-applying a config changes nothing
+- Secrets out of git — credentials live in `.env`, only `.env.example` is committed
+- Pin versions — explicit image/chart tags, never `:latest`
+- Least exposure — internal networks by default; expose only the entry point
+- Observability of the observability — the stack monitors itself (self-scrape, deadman alerts)
+- Validate before commit — `docker compose config`, `promtool`, `amtool`, `yamllint`
+- Readability over cleverness
+## Infra Patterns
+Compose: pin image tags (no `:latest`), set `mem_limit`/`cpus` and `restart: unless-stopped`, add `healthcheck`, prefer named volumes over bind mounts for state. Internal `networks` by default — publish a port only for the single entry point.
+Secrets: never commit credentials. `.env` (gitignored) + committed `.env.example`; interpolate via `${VAR}`. Containers that read env at runtime (Alloy `env()`, Nginx templates) need a restart after `.env` changes.
+Validate before commit: `docker compose config` (syntax + interpolation), `yamllint -c yamllint.yml .`, `promtool check config/rules`, `amtool check-config`, `alloy fmt`/`validate`, `nginx -t`.
+
+Prometheus: identity via `external_labels` (cluster/region), not per-target. Set `scrape_interval`+`scrape_timeout`; keep cardinality low (drop noisy labels with `metric_relabel_configs`). Recording rules for expensive queries; alerting rules with a `for:` debounce and a `severity` label. One isolated instance + volume per tenant when isolation matters.
+Alertmanager: `route` tree groups by a stable label (`alertname`, `cluster`); `group_wait`/`group_interval`/`repeat_interval` tuned per severity; `inhibit_rules` so a critical mutes its warnings. Add a deadman's-switch alert (always firing) to detect a dead pipeline. Receiver secrets via `*_file` or env, never inline.
+Grafana: provision everything as code — datasources + dashboard providers under `provisioning/`, dashboards as JSON in git. No manual UI edits (they vanish on redeploy). Grafana talks to Prometheus over the internal network, bypassing the proxy.
+Alloy: declarative pipeline (`prometheus.scrape` → `prometheus.relabel` → `prometheus.remote_write`); read config with `env()` at runtime; `relabel` rules attach identity labels to every metric.
+Nginx: single entry point with basic auth (`htpasswd`); maps a port/path to each backend; run `nginx -t` before any reload.
+YAML: 2-space indent, no tabs; anchors/aliases (`&x`/`*x`) for repeated blocks; lint with the repo's `yamllint.yml`.
+## Skills
+### Design & arquitetura (vocabulário compartilhado)
+- `codebase-design` — vocabulário de deep modules (module, interface, depth, seam, adapter, leverage, locality) + princípios de design testável
+- `domain-modeling` — constrói/afia o modelo de domínio: glossário em `CONTEXT.md` e ADRs em `docs/adr/`, inline
+- `improve-codebase-architecture` — acha oportunidades de aprofundamento → relatório HTML (Tailwind + Mermaid, before/after); delega a `/codebase-design` + `/domain-modeling` [espelho do Matt Pocock; user-invoked]
+- `improve-code-arch-md` — idem, mas saída em lista markdown (sem HTML, self-contained); variante nossa
+
+### Grilling
+- `grilling` — loop de entrevista compartilhado (model-invoked; usado pelos dois abaixo)
+- `grill-me` — roda um `/grilling` (user-invoked)
+- `grill-with-docs` — roda um `/grilling` usando `/domain-modeling` (user-invoked)
+
+### Shared
+- `reviewing-code`
+- `tdd` — red-green-refactor; delega design de interface ao `/codebase-design`
+- `diagnosing-bugs` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)
+- `resolving-merge-conflicts` — resolve um merge/rebase em andamento (preserva ambas intenções, roda checks, finaliza)
+- `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
+- `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
+- `writing-great-skills` — referência p/ escrever/editar skills (vocabulário + princípios; caça no-ops na frase)
+- `handoff` — compacta a conversa atual em doc de handoff para outro agente continuar
+- `teach` — ensina um tópico de forma stateful (missões, lições HTML, registros de aprendizado)
+
+### Workflow (opcional)
+- `to-prd` — sintetiza um PRD do contexto atual em `docs/issues/` (markdown local)
+- `to-issues` — quebra um PRD/plano em issues tracer-bullet em `docs/issues/`
+
+### Infra (Docker / observability)
+- `validating-configs` — valida configs num loop até passar (compose, yamllint, promtool, amtool, alloy)

@@ -1,8 +1,10 @@
 # Claude Code Configurations
 
-A curated, multi-stack library of `.claude/` configurations. Three setups —
-**Python/FastAPI**, **Next.js/TypeScript**, and **Fullstack** (both) — each with its
-own `CLAUDE.md`, `skills/`, `commands/`, `agents/`, and `settings.json`.
+A curated, multi-stack library of `.claude/` configurations. Four setups —
+**Python/FastAPI**, **Next.js/TypeScript**, **Fullstack** (both), and
+**Infra/observability** (Docker Compose + Prometheus/Grafana/Alloy/Nginx, no app
+code) — each with its own `CLAUDE.md`, `skills/`, `commands/`, `agents/`, and
+`settings.json`.
 
 The skills are a markdown-local fork of Matt Pocock's *Skills For Real Engineers*.
 
@@ -14,6 +16,7 @@ Copy the tree matching your stack into a project:
 cp -r .claude_py/        <project>/.claude   # Python / FastAPI
 cp -r .claude_js/        <project>/.claude   # Next.js / TypeScript
 cp -r .claude_fullstack/ <project>/.claude   # Fullstack (Python + Next.js)
+cp -r .claude_infra/     <project>/.claude   # Infra / observability (Docker + YAML)
 ```
 
 Or use the **`setup-claude`** skill from this repo's own config — it asks for the
@@ -25,19 +28,20 @@ section) — that's the source of truth, not this README.
 
 ## Architecture: one source, three generated trees
 
-The three `.claude_*` directories are **generated artifacts**. The single source of
+The `.claude_*` directories are **generated artifacts**. The single source of
 truth is `src/`, organized as layers that compose into each tree:
 
 ```
 src/
-  _core/      shared by all three (the ~90% that was duplicated 3×)
+  _core/      shared by all stacks (the ~90% that was duplicated)
   _backend/   langchain-agentic, event-driven-arch   (py + fullstack)
-  _py/  _js/  _fs/   per-stack variants & uniques
+  _py/  _js/  _fs/  _infra/   per-stack variants & uniques
   claude/     CLAUDE.md fragments (shared blocks stored once + per-stack bits)
 
   py        = _core + _backend + _py
   js        = _core + _js
   fullstack = _core + _backend + _fs
+  infra     = _core + _infra
 ```
 
 Later layers override earlier ones per file, so a single file can be shared in
@@ -60,8 +64,8 @@ is concatenated from ordered fragments under `src/claude/`.
 
 | Command | Effect |
 |---|---|
-| `./build.sh` | regenerate all three committed trees from `src/` |
-| `./build.sh <stack> <dir>` | assemble one stack (`py`/`js`/`fullstack`) into `<dir>` |
+| `./build.sh` | regenerate all committed trees from `src/` |
+| `./build.sh <stack> <dir>` | assemble one stack (`py`/`js`/`fullstack`/`infra`) into `<dir>` |
 | `./build.sh --check` | build to temp, diff vs committed trees; non-zero on drift |
 
 Run `./build.sh --check` before committing (or wire it into a pre-commit hook /
