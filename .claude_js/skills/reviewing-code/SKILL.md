@@ -1,6 +1,6 @@
 ---
 name: reviewing-code
-description: Code review checklist and output format. Use when reviewing PRs, commits, or diffs, or user says "review this", "check this code", "looks good?", "LGTM?".
+description: TypeScript/React code review checklist and output format — the stack-specific standards source the /code-review skill's Standards axis consults. Use when /code-review needs the stack checklist, or for a quick standalone checklist pass over a diff.
 ---
 
 # Code Review Standards

@@ -15,6 +15,16 @@ description: Test-driven development with red-green-refactor loop. Use when user
 
 See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
+## Seams — where tests go
+
+A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside — run the `/codebase-design` skill for the vocabulary. Tests live at seams, never against internals.
+
+**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user; no test is written at an unconfirmed seam. Ask: "What's the public interface, and which seams should we test?"
+
+## Anti-Pattern: Tautological Tests
+
+The assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth — a known-good literal, a worked example, the spec. See [tests.md](tests.md) for examples.
+
 ## Anti-Pattern: Horizontal Slices
 
 **DO NOT write all tests first, then all implementation.** This is "horizontal slicing" - treating RED as "write all tests" and GREEN as "write all code."
@@ -49,6 +59,7 @@ When exploring the codebase, read `CONTEXT.md` (if it exists) so that test names
 Before writing any code:
 
 - [ ] Confirm with user what interface changes are needed
+- [ ] Agree the seams under test with the user (see [Seams](#seams--where-tests-go))
 - [ ] Confirm with user which behaviors to test (prioritize)
 - [ ] Identify opportunities for deep modules (small interface, deep implementation) — run the `/codebase-design` skill for the vocabulary and the testability checks
 - [ ] List the behaviors to test (not implementation steps)
@@ -96,6 +107,8 @@ After all tests pass, look for [refactor candidates](refactoring.md):
 - [ ] Run tests after each refactor step
 
 **Never refactor while RED.** Get to GREEN first.
+
+Deeper standards and smell review belongs to the review stage — see the `code-review` skill.
 
 ## Checklist Per Cycle
 

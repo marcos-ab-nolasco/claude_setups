@@ -1,6 +1,6 @@
 ---
 name: reviewing-code
-description: Config review checklist and output format for infra/observability changes. Use when reviewing PRs, commits, or diffs to compose/Prometheus/Grafana/Alertmanager/Nginx config, or user says "review this", "check this config", "looks good?", "LGTM?".
+description: Config review checklist for infra/observability changes (compose/Prometheus/Grafana/Alertmanager/Nginx) — the stack-specific standards source the /code-review skill's Standards axis consults. Use when /code-review needs the stack checklist, or for a quick standalone checklist pass over a diff.
 ---
 
 # Config Review Standards

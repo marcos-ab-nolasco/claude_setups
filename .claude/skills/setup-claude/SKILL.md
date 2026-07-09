@@ -21,8 +21,8 @@ assembla `_core` + overlays na hora, então a config gerada é sempre fresca.
 | Infra / observability (Docker Compose, Prometheus, Grafana, Alloy, Nginx — sem código de app) | `infra` |
 
 Skills opcionais (sempre presentes no build; removidas se não selecionadas):
-`to-prd`, `to-issues` (todos os stacks) · `langchain-agentic`, `event-driven-arch`
-(só `py`/`fullstack`). O stack `infra` não tem skills opcionais de backend.
+`to-spec`, `to-tickets`, `wayfinder`, `implement` (todos os stacks) · `langchain-agentic`,
+`event-driven-arch` (só `py`/`fullstack`). O stack `infra` não tem skills opcionais de backend.
 
 ## Workflow
 
@@ -68,9 +68,11 @@ manifest de linguagem (`pyproject.toml`/`package.json`/etc.).
 
 ### N2. Skills opcionais
 
-AskUserQuestion (multi-select, **todos os tipos**) — workflow PRD→issues em markdown local (`docs/issues/`):
-- PRD a partir do contexto atual (`to-prd`)
-- Quebrar plano/PRD em issues tracer-bullet (`to-issues`)
+AskUserQuestion (multi-select, **todos os tipos**) — workflow spec→tickets em markdown local (`docs/issues/`):
+- Spec (PRD) a partir do contexto atual (`to-spec`)
+- Quebrar plano/spec em tickets tracer-bullet (`to-tickets`)
+- Mapear trabalho grande como tickets de investigação (`wayfinder`)
+- Implementar spec/ticket com TDD + code-review (`implement`)
 
 AskUserQuestion (multi-select, skip se `js` ou `infra`) — Python ou Fullstack:
 - LangChain / RAG / agents (`langchain-agentic`)
@@ -90,11 +92,11 @@ rm -rf <target>/.claude/songs
 Para cada skill opcional **não** selecionada:
 
 ```bash
-rm -rf <target>/.claude/skills/<skill>     # to-prd | to-issues | langchain-agentic | event-driven-arch
+rm -rf <target>/.claude/skills/<skill>     # to-spec | to-tickets | wayfinder | implement | langchain-agentic | event-driven-arch
 ```
 
 Usar Edit tool para remover as linhas correspondentes em `<target>/.claude/CLAUDE.md`.
-Se ambas `to-prd` e `to-issues` forem removidas, remover também a subseção `### Workflow (opcional)`.
+Se todas as skills de workflow (`to-spec`, `to-tickets`, `wayfinder`, `implement`) forem removidas, remover também a subseção `### Workflow (opcional)`.
 Se ambas as backend skills forem removidas, remover a subseção final (`### Python` / `### Backend (Python/FastAPI)`).
 
 ### N5. Confirmar

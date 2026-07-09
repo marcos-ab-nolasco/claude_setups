@@ -87,3 +87,29 @@ test("createUser makes user retrievable", async () => { // GOOD: through interfa
   expect(retrieved.name).toBe("Alice");
 });
 ```
+
+**Tautological tests**: Expected value restates the implementation, so the test passes by construction.
+
+```python
+# Python — BAD vs GOOD
+def test_calculate_total_sums_line_items():          # BAD: recomputes expected the way the code does
+    items = [{"price": 10}, {"price": 5}]
+    expected = sum(item["price"] for item in items)
+    assert calculate_total(items) == expected
+
+def test_calculate_total_sums_line_items():          # GOOD: independent, known literal
+    assert calculate_total([{"price": 10}, {"price": 5}]) == 15
+```
+
+```typescript
+// TypeScript — BAD vs GOOD
+test("calculateTotal sums line items", () => {       // BAD: recomputes expected the way the code does
+  const items = [{ price: 10 }, { price: 5 }];
+  const expected = items.reduce((sum, i) => sum + i.price, 0);
+  expect(calculateTotal(items)).toBe(expected);
+});
+
+test("calculateTotal sums line items", () => {       // GOOD: independent, known literal
+  expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
+});
+```
