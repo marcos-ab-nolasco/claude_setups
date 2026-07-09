@@ -1,15 +1,17 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
+description: "Implement ONE ticket (or spec slice) per invocation, committing slice by slice."
 disable-model-invocation: true
 ---
 
-Implement the work described by the user in the spec or tickets. If the user passes a ticket reference (a number like `0007` or a path), read the full ticket file from `docs/issues/`.
+Implement **one ticket per invocation**. If the user passes a ticket reference (a number like `0007` or a path), read the full ticket file from `docs/issues/`; if several are named, take the first — the rest wait for their own invocation.
 
-Use /tdd where possible, at pre-agreed seams.
+Break the ticket's work into vertical slices and work them one at a time, using /tdd where possible, at pre-agreed seams. Run typechecking and the relevant single test files regularly as you go.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+**Commit to the current branch every time a slice is complete** — one commit per slice, not one batch commit at the end.
 
-Once done, use /code-review to review the work.
+When every slice is done, run the linter, then the full test suite.
 
-Commit your work to the current branch. If the work came from a ticket file in `docs/issues/`, set its frontmatter `status` to `done`.
+Then offer the user a /code-review of the work. If the ticket is genuinely complete, set its frontmatter `status` to `done`.
+
+Stop there — the next ticket starts only when the user asks for it.

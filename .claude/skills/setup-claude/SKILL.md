@@ -21,8 +21,9 @@ assembla `_core` + overlays na hora, então a config gerada é sempre fresca.
 | Infra / observability (Docker Compose, Prometheus, Grafana, Alloy, Nginx — sem código de app) | `infra` |
 
 Skills opcionais (sempre presentes no build; removidas se não selecionadas):
-`to-spec`, `to-tickets`, `wayfinder`, `implement` (todos os stacks) · `langchain-agentic`,
-`event-driven-arch` (só `py`/`fullstack`). O stack `infra` não tem skills opcionais de backend.
+grupo de workflow `grill-with-docs`, `to-spec`, `to-tickets`, `implement` + `wayfinder`
+(todos os stacks) · `langchain-agentic`, `event-driven-arch` (só `py`/`fullstack`).
+O stack `infra` não tem skills opcionais de backend.
 
 ## Workflow
 
@@ -68,11 +69,9 @@ manifest de linguagem (`pyproject.toml`/`package.json`/etc.).
 
 ### N2. Skills opcionais
 
-AskUserQuestion (multi-select, **todos os tipos**) — workflow spec→tickets em markdown local (`docs/issues/`):
-- Spec (PRD) a partir do contexto atual (`to-spec`)
-- Quebrar plano/spec em tickets tracer-bullet (`to-tickets`)
-- Mapear trabalho grande como tickets de investigação (`wayfinder`)
-- Implementar spec/ticket com TDD + code-review (`implement`)
+AskUserQuestion (multi-select, **todos os tipos**) — workflow em markdown local (`docs/issues/`):
+- Workflow grelha→spec→tickets→implement (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`)
+- Wayfinder — mapa de investigação p/ trabalho grande demais pra uma grelha (`wayfinder`)
 
 AskUserQuestion (multi-select, skip se `js` ou `infra`) — Python ou Fullstack:
 - LangChain / RAG / agents (`langchain-agentic`)
@@ -92,11 +91,11 @@ rm -rf <target>/.claude/songs
 Para cada skill opcional **não** selecionada:
 
 ```bash
-rm -rf <target>/.claude/skills/<skill>     # to-spec | to-tickets | wayfinder | implement | langchain-agentic | event-driven-arch
+rm -rf <target>/.claude/skills/<skill>     # grill-with-docs | to-spec | to-tickets | implement | wayfinder | langchain-agentic | event-driven-arch
 ```
 
 Usar Edit tool para remover as linhas correspondentes em `<target>/.claude/CLAUDE.md`.
-Se todas as skills de workflow (`to-spec`, `to-tickets`, `wayfinder`, `implement`) forem removidas, remover também a subseção `### Workflow (opcional)`.
+Se todo o grupo de workflow (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `wayfinder`) for removido, remover também a subseção `### Workflow (opcional)`.
 Se ambas as backend skills forem removidas, remover a subseção final (`### Python` / `### Backend (Python/FastAPI)`).
 
 ### N5. Confirmar
