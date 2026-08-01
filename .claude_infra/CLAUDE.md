@@ -57,7 +57,6 @@ YAML: 2-space indent, no tabs; anchors/aliases (`&x`/`*x`) for repeated blocks; 
 - `codebase-design` — vocabulário de deep modules (module, interface, depth, seam, adapter, leverage, locality) + princípios de design testável
 - `domain-modeling` — constrói/afia o modelo de domínio: glossário em `CONTEXT.md` e ADRs em `docs/adr/`, inline
 - `improve-codebase-architecture` — acha oportunidades de aprofundamento → relatório HTML (Tailwind + Mermaid, before/after); delega a `/codebase-design` + `/domain-modeling` [espelho do Matt Pocock; user-invoked]
-- `improve-code-arch-md` — idem, mas saída em lista markdown (sem HTML, self-contained); variante nossa
 
 ### Grilling
 - `grilling` — loop de entrevista compartilhado (model-invoked; usado por `grill-me` e `grill-with-docs`)
@@ -79,7 +78,7 @@ YAML: 2-space indent, no tabs; anchors/aliases (`&x`/`*x`) for repeated blocks; 
 ### Workflow (opcional)
 Pipeline: `grill-with-docs` → `to-spec` → `to-tickets` → `implement`. Quando o trabalho é grande demais pra uma grelha resolver, `wayfinder` assume a entrada.
 - `grill-with-docs` — roda um `/grilling` usando `/domain-modeling` (user-invoked)
-- `wayfinder` — planeja trabalho grande demais pra uma sessão como mapa de tickets de investigação em `docs/issues/<effort>/`; desemboca no `/to-spec`
+- `wayfinder` — planeja trabalho grande demais pra uma sessão como mapa de tickets de decisão em `docs/issues/<effort>/`; desemboca no `/to-spec`
 - `to-spec` — sintetiza um spec (PRD) do contexto atual em `docs/issues/` (markdown local)
 - `to-tickets` — quebra um spec/plano em tickets tracer-bullet em `docs/issues/`, com blocking edges
 - `implement` — implementa UM ticket por invocação com `/tdd`; commit por fatia, lint + suite completa no fim, oferece `/code-review`
