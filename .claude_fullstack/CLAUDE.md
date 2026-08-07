@@ -77,7 +77,7 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 - `improve-codebase-architecture` — acha oportunidades de aprofundamento → relatório HTML (Tailwind + Mermaid, before/after); delega a `/codebase-design` + `/domain-modeling` [espelho do Matt Pocock; user-invoked]
 
 ### Grilling
-- `grilling` — loop de entrevista compartilhado (model-invoked; usado por `grill-me` e `grill-with-docs`)
+- `grilling` — entrevista em rounds: pergunta toda a fronteira da árvore de decisão de uma vez, fatos via sub-agents (model-invoked; usado por `grill-me` e `grill-with-docs`)
 - `grill-me` — roda um `/grilling` (user-invoked)
 
 ### Shared
@@ -87,17 +87,20 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 - `tdd` — red-green-refactor em seams pré-acordados; delega design de interface ao `/codebase-design`
 - `diagnosing-bugs` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)
 - `resolving-merge-conflicts` — resolve um merge/rebase em andamento (preserva ambas intenções, roda checks, finaliza)
-- `prototype` — throwaway pra testar lógica (terminal) ou UI (variações por URL param)
+- `prototype` — throwaway pra testar lógica (HTML demo compartilhável) ou UI (variações por URL param)
 - `zoom-out` — mapa de módulos e callers quando perdido em área desconhecida
-- `writing-great-skills` — referência p/ escrever/editar skills (vocabulário + princípios; caça no-ops na frase)
+- `writing-for-agents` — referência p/ escrever qualquer doc que agente consome (skills, AGENTS.md/CLAUDE.md; vocabulário + princípios; caça no-ops na frase)
 - `handoff` — compacta a conversa atual em doc de handoff para outro agente continuar
 - `teach` — ensina um tópico de forma stateful (missões, lições HTML, registros de aprendizado)
+- `wizard` — gera um wizard bash interativo que guia um humano por passos que só ele pode fazer (credenciais, dashboards de terceiros, migrações one-off)
+- `wait-what` — "não entendi, re-explica" — repitch da última mensagem em linguagem simples + termos do `CONTEXT.md` (user-invoked)
+- `to-questionnaire` — transforma uma decisão que você não consegue responder sozinho num questionário markdown pra outra pessoa preencher (user-invoked)
 
 ### Workflow (opcional)
 Pipeline: `grill-with-docs` → `to-spec` → `to-tickets` → `implement`. Quando o trabalho é grande demais pra uma grelha resolver, `wayfinder` assume a entrada.
 - `grill-with-docs` — roda um `/grilling` usando `/domain-modeling` (user-invoked)
 - `wayfinder` — planeja trabalho grande demais pra uma sessão como mapa de tickets de decisão em `docs/issues/<effort>/`; desemboca no `/to-spec`
-- `to-spec` — sintetiza um spec (PRD) do contexto atual em `docs/issues/` (markdown local)
+- `to-spec` — sintetiza um spec do contexto atual em `docs/issues/` (markdown local)
 - `to-tickets` — quebra um spec/plano em tickets tracer-bullet em `docs/issues/`, com blocking edges
 - `implement` — implementa UM ticket por invocação com `/tdd`; commit por fatia, lint + suite completa no fim, oferece `/code-review`
 
