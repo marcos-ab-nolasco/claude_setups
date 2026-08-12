@@ -1,4 +1,5 @@
 ---
+name: trim
 description: Reduce current PR description by 70% while preserving essentials
 ---
 
@@ -9,18 +10,21 @@ Reduce the current PR description by 70%.
 ## Rules
 
 ### Keep
+
 - Core summary (what changed)
 - Critical test steps
 - Breaking changes
 - Required actions
 
 ### Remove
+
 - Redundant explanations
 - Obvious details
 - Verbose formatting
 - Repeated information
 
 ### Technique
+
 1. Read current description
 2. Identify essential information
 3. Rewrite concisely
@@ -29,6 +33,7 @@ Reduce the current PR description by 70%.
 ## Example
 
 Before:
+
 ```
 ## Summary
 This PR implements a new user authentication system that allows users
@@ -38,6 +43,7 @@ in a secure HTTP-only cookie.
 ```
 
 After:
+
 ```
 ## Summary
 Email/password auth with secure session cookies.

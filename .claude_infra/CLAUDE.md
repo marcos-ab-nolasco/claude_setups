@@ -63,8 +63,7 @@ YAML: 2-space indent, no tabs; anchors/aliases (`&x`/`*x`) for repeated blocks; 
 - `grill-me` — roda um `/grilling` (user-invoked)
 
 ### Shared
-- `code-review` — review em dois eixos do diff desde um ponto fixo: Standards (padrões do repo + smells de Fowler + checklist do `reviewing-code`) e Spec (ticket/spec de origem em `docs/issues/`), em sub-agents paralelos
-- `reviewing-code` — checklist de review por stack; fonte de standards consumida pelo `/code-review`
+- `code-review` — review em dois eixos do diff desde um ponto fixo: Standards (padrões documentados do repo + smells de Fowler) e Spec (ticket/spec de origem em `docs/issues/`), em sub-agents paralelos
 - `research` — pesquisa uma questão em fontes primárias via background agent; salva achados em markdown no repo, com citações
 - `tdd` — red-green-refactor em seams pré-acordados; delega design de interface ao `/codebase-design`
 - `diagnosing-bugs` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)

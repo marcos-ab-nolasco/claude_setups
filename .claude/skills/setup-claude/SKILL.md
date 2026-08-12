@@ -84,7 +84,7 @@ AskUserQuestion (multi-select, skip se `js` ou `infra`) — Python ou Fullstack:
 rm -rf <target>/.claude/songs
 ```
 
-`build.sh` monta skills/commands/agents/settings.json e o `CLAUDE.md` (concatenado dos fragmentos).
+`build.sh` monta skills/settings.json e o `CLAUDE.md` (concatenado dos fragmentos).
 
 ### N4. Remover skills não selecionadas
 

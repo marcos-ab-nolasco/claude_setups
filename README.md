@@ -3,8 +3,7 @@
 A curated, multi-stack library of `.claude/` configurations. Four setups —
 **Python/FastAPI**, **Next.js/TypeScript**, **Fullstack** (both), and
 **Infra/observability** (Docker Compose + Prometheus/Grafana/Alloy/Nginx, no app
-code) — each with its own `CLAUDE.md`, `skills/`, `commands/`, `agents/`, and
-`settings.json`.
+code) — each with its own `CLAUDE.md`, `skills/`, and `settings.json`.
 
 The skills are a markdown-local fork of Matt Pocock's *Skills For Real Engineers*.
 
