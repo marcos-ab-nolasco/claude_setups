@@ -15,6 +15,15 @@ Each question should be formatted like so:
 ➡️ <your recommended answer>
 ```
 
+After presenting the round in prose, put its **enumerable** questions — those whose plausible answers you already listed — through the `AskUserQuestion` tool, in batches of up to 4 questions per call, so the user answers by selecting instead of typing. The prose carries the full argument; the UI is only the answering surface:
+
+- Option labels are short forms of the choices already presented in prose; the recommended answer comes first, with "(Recommended)" appended to its label.
+- Each option's description states its one-line trade-off — the recommended one included — when it has one worth naming.
+- Use `multiSelect` when the choices aren't mutually exclusive.
+- Free-text answers ride the UI's built-in "Other" option.
+
+Genuinely open questions — those with no enumerable answer space — stay prose-only; the user answers them in the reply.
+
 Each round the user answers reshapes the tree — settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it — don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report — ask the rest of the frontier now. The _decisions_ are the user's — put each to them and wait.
