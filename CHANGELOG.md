@@ -15,7 +15,7 @@ Base: `main` @ `7dcdcf3`. Upstream sincronizado até `5863806` (mattpocock/skill
 
 | Camada | Skills |
 |---|---|
-| `_core` (31, todos os stacks) | caveman, codebase-design, code-review, diagnosing-bugs, domain-modeling, grilling, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, mr, pr, prototype, research, resolving-merge-conflicts, retro, revenue-centric-design, tdd, teach, thermo-nuclear-code-quality-review, to-questionnaire, to-spec, to-tickets, trim, wait-what, wayfinder, wizard, writing-for-agents, zoom-out |
+| `_core` (32, todos os stacks) | caveman, codebase-design, code-review, contraexemplo, diagnosing-bugs, domain-modeling, grilling, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, mr, pr, prototype, research, resolving-merge-conflicts, retro, revenue-centric-design, tdd, teach, thermo-nuclear-code-quality-review, to-questionnaire, to-spec, to-tickets, trim, wait-what, wayfinder, wizard, writing-for-agents, zoom-out |
 | `_backend` (py + fullstack) | event-driven-arch, langchain-agentic |
 | `_py` / `_js` / `_fs` | overlays de `tdd` (`mocking.md`, `tests.md`) |
 | `_infra` | validating-configs |
@@ -30,12 +30,18 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 - **`implement`.** Faz 1 ticket por invocação, com um commit por fatia.
 - **`code-review`.** Os dois sub-agents recebem uma **rigor bar** própria: tentar derrubar o achado antes de reportar, seguir o dado até a origem, conferir nomes na fonte, perguntar como a próxima mudança quebra o código e pesquisar em vez de devolver dúvida.
 - **Skills que o upstream apagou e nós mantemos:** `caveman`, `zoom-out`, `resolving-merge-conflicts`.
-- **Skills só nossas:** `revenue-centric-design`, `thermo-nuclear-code-quality-review`, `trim`, `mr`, `event-driven-arch`, `langchain-agentic`, `validating-configs`.
+- **Skills só nossas:** `revenue-centric-design`, `thermo-nuclear-code-quality-review`, `trim`, `mr`, `contraexemplo`, `event-driven-arch`, `langchain-agentic`, `validating-configs`.
 - **Sem equivalente aqui:** `ask-matt`, `setup-matt-pocock-skills`, `triage`, `misc/*` e `in-progress/*` do upstream.
 
 ### Skill `mr`
 
 - **`mr`** (user-invoked): a variante GitLab do `pr`. Lê o template em `.gitlab/merge_request_templates/` (o `Default.md`, ou o único arquivo da pasta) e preenche o template com o diff até o branch alvo. Põe no corpo três coisas: uma view, a evidência (antes e depois) e o merge danger. Depois roda o `trim`, reescreve a prosa em português (ASD-STE100 + Zinsser), faz o push sem force e abre o MR como **draft**. Se o branch já tem MR aberto, a skill troca só a descrição. Veio de uma cópia local de projeto, sem mudanças. Entra no `_core`, então vale para os quatro stacks.
+
+### Skill `contraexemplo`
+
+- **`contraexemplo`** (user-invoked): trata uma regra de negócio que chega pronta (ticket, áudio, planilha) como hipótese e tenta derrubá-la. Ela fixa a regra como fórmula sobre campos conferidos na fonte e nomeia o invariante do domínio sem usar palavras da regra. Depois deriva as condições em que regra e invariante coincidem e calcula um contraexemplo com números para cada condição. Reporta quem perde e o teste que separa a regra do invariante. Funciona antes ou depois da implementação.
+- O exemplo canônico (`exemplo.md`) é um caso inventado: reembolso de viagem com subtetos. Ele mantém a forma do erro que ensina: a regra reconstrói um total a partir de colunas de excesso, só iguala o invariante quando nenhuma faixa estourou ou nenhuma tem folga, e os testes originais nunca saíam dessa condição.
+- A skill é agnóstica: o exemplo e as listas de fontes não citam dono, projeto, ticket ou pacote interno. O glossário é procurado em `CONTEXT.md`, como na `domain-modeling`.
 
 ### Seção `## Work conventions` no CLAUDE.md gerado
 

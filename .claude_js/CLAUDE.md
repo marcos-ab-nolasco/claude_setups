@@ -84,6 +84,7 @@ Avoid: Manager/Helper/Service suffixes, magic strings, redundant names (`users` 
 - `mr` — preenche o template de MR do GitLab (`.gitlab/merge_request_templates/`) com view, evidência e merge danger; passa `trim`, reescreve em PT-BR e abre o MR como draft (user-invoked)
 - `research` — pesquisa uma questão em fontes primárias via background agent; salva achados em markdown no repo, com citações
 - `tdd` — red-green-refactor em seams pré-acordados; delega design de interface ao `/codebase-design`
+- `contraexemplo` — tenta derrubar uma regra de negócio recebida pronta (ticket, áudio, planilha): nomeia o invariante do domínio e calcula contraexemplos com números, antes ou depois de implementar (user-invoked)
 - `diagnosing-bugs` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)
 - `resolving-merge-conflicts` — resolve um merge/rebase em andamento (preserva ambas intenções, roda checks, finaliza)
 - `prototype` — throwaway pra testar lógica (HTML demo compartilhável) ou UI (variações por URL param)
