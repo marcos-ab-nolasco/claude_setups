@@ -1,15 +1,16 @@
 ## Skills
 ### Design & arquitetura (vocabulário compartilhado)
 - `codebase-design` — vocabulário de deep modules (module, interface, depth, seam, adapter, leverage, locality) + princípios de design testável
-- `domain-modeling` — constrói/afia o modelo de domínio: glossário em `CONTEXT.md` e ADRs em `docs/adr/`, inline
+- `domain-modeling` — constrói/afia o modelo de domínio: glossário em `CONTEXT.md` (multi-contexto via `CONTEXT-MAP.md`) e ADRs em `docs/adr/`, inline
 - `improve-codebase-architecture` — acha oportunidades de aprofundamento → relatório HTML (Tailwind + Mermaid, before/after); delega a `/codebase-design` + `/domain-modeling` [espelho do Matt Pocock; user-invoked]
 
 ### Grilling
-- `grilling` — entrevista em rounds: pergunta toda a fronteira da árvore de decisão de uma vez, fatos via sub-agents (model-invoked; usado por `grill-me` e `grill-with-docs`)
+- `grilling` — entrevista em rounds: pergunta toda a fronteira da árvore de decisão de uma vez, cada pergunta redigida p/ "sim" aceitar a recomendação; respostas enumeráveis via AskUserQuestion; fatos via sub-agents (model-invoked; usado por `grill-me` e `grill-with-docs`)
 - `grill-me` — roda um `/grilling` (user-invoked)
 
 ### Shared
-- `code-review` — review em dois eixos do diff desde um ponto fixo: Standards (padrões documentados do repo + smells de Fowler) e Spec (ticket/spec de origem em `docs/issues/`), em sub-agents paralelos
+- `code-review` — review em dois eixos do diff desde um ponto fixo: Standards (padrões documentados do repo + smells de Fowler) e Spec (ticket/spec de origem em `docs/issues/`), em sub-agents paralelos com contexto novo
+- `pr` — template de descrição de PR: Summary (diagrama/diff-sketch), Evidence (antes/depois), Merge Danger (porta de 1 ou 2 vias + blast radius)
 - `research` — pesquisa uma questão em fontes primárias via background agent; salva achados em markdown no repo, com citações
 - `tdd` — red-green-refactor em seams pré-acordados; delega design de interface ao `/codebase-design`
 - `diagnosing-bugs` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)
@@ -21,12 +22,14 @@
 - `teach` — ensina um tópico de forma stateful (missões, lições HTML, registros de aprendizado)
 - `wizard` — gera um wizard bash interativo que guia um humano por passos que só ele pode fazer (credenciais, dashboards de terceiros, migrações one-off)
 - `wait-what` — "não entendi, re-explica" — repitch da última mensagem em linguagem simples + termos do `CONTEXT.md` (user-invoked)
+- `retro` — retrospectiva de uma sessão de agente: propõe melhorias no ambiente (navegação, checks automáticos, coding standards, CLAUDE.md, economia de tools) (user-invoked)
 - `to-questionnaire` — transforma uma decisão que você não consegue responder sozinho num questionário markdown pra outra pessoa preencher (user-invoked)
 
 ### Workflow (opcional)
-Pipeline: `grill-with-docs` → `to-spec` → `to-tickets` → `implement`. Quando o trabalho é grande demais pra uma grelha resolver, `wayfinder` assume a entrada.
+Pipeline: `grill-with-docs` → `to-spec` → `to-tickets` → `implement` (ou `implement-spec`). Quando o trabalho é grande demais pra uma grelha resolver, `wayfinder` assume a entrada.
 - `grill-with-docs` — roda um `/grilling` usando `/domain-modeling` (user-invoked)
 - `wayfinder` — planeja trabalho grande demais pra uma sessão como mapa de tickets de decisão em `docs/issues/<effort>/`; desemboca no `/to-spec`
 - `to-spec` — sintetiza um spec do contexto atual em `docs/issues/` (markdown local)
 - `to-tickets` — quebra um spec/plano em tickets tracer-bullet em `docs/issues/`, com blocking edges
 - `implement` — implementa UM ticket por invocação com `/tdd`; commit por fatia, lint + suite completa no fim, oferece `/code-review`
+- `implement-spec` — implementa a spec inteira: 1 sub-agent por ticket AFK (worktree própria, `/tdd`), merge numa branch de integração seguindo a fronteira do grafo, `/code-review` no fim (user-invoked)

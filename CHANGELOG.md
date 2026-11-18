@@ -1,0 +1,100 @@
+# Changelog
+
+Registro das mudanças desta biblioteca de configs `.claude/`. As skills são um fork
+markdown-local do repositório de skills do Matt Pocock (vendorizado em `cool_repos/skills`).
+A fonte única é `src/`; as árvores `.claude_*` são geradas por `./build.sh`.
+
+## [Não lançado]: branch `chore/sync-upstream-skills-v2`
+
+Base: `main` @ `7dcdcf3`. Upstream sincronizado até `5863806` (mattpocock/skills).
+
+### Estado atual (2026-11-16)
+
+**Árvores geradas:** `.claude_py`, `.claude_js`, `.claude_fullstack`, `.claude_infra`.
+`./build.sh --check` passa nas quatro.
+
+| Camada | Skills |
+|---|---|
+| `_core` (30, todos os stacks) | caveman, codebase-design, code-review, diagnosing-bugs, domain-modeling, grilling, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, resolving-merge-conflicts, retro, revenue-centric-design, tdd, teach, thermo-nuclear-code-quality-review, to-questionnaire, to-spec, to-tickets, trim, wait-what, wayfinder, wizard, writing-for-agents, zoom-out |
+| `_backend` (py + fullstack) | event-driven-arch, langchain-agentic |
+| `_py` / `_js` / `_fs` | overlays de `tdd` (`mocking.md`, `tests.md`) |
+| `_infra` | validating-configs |
+
+Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
+
+**Forks deliberados em relação ao upstream** (não "corrija" na direção do upstream):
+
+- **Workflow markdown-local.** `to-spec`, `to-tickets`, `implement`, `implement-spec`, `wayfinder` e `code-review` usam `docs/issues/` em vez de um issue tracker.
+- **Glossário `CONTEXT.md`.** O upstream renomeou para `GLOSSARY.md` / `GLOSSARY-MAP.md`. Nós mantemos `CONTEXT.md` / `CONTEXT-MAP.md` / `CONTEXT-FORMAT.md` porque cerca de 10 projetos consumidores já usam esse nome. Exceção: `teach/GLOSSARY-FORMAT.md` é outro conceito (o glossário do aprendiz) e fica como está.
+- **`grilling`.** Mantém um parágrafo próprio: as perguntas enumeráveis passam pelo AskUserQuestion.
+- **`implement`.** Faz 1 ticket por invocação, com um commit por fatia.
+- **Skills que o upstream apagou e nós mantemos:** `caveman`, `zoom-out`, `resolving-merge-conflicts`.
+- **Skills só nossas:** `revenue-centric-design`, `thermo-nuclear-code-quality-review`, `trim`, `event-driven-arch`, `langchain-agentic`, `validating-configs`.
+- **Sem equivalente aqui:** `ask-matt`, `setup-matt-pocock-skills`, `triage`, `misc/*` e `in-progress/*` do upstream.
+
+### Não commitado: sync upstream `84fdeff` → `5863806` (135 commits)
+
+#### Adicionado
+
+- **`implement-spec`** (user-invoked): implementa a spec inteira. Usa 1 sub-agent por ticket, cada um na sua worktree, e faz merge numa branch de integração seguindo a fronteira do grafo de tickets. Termina com `/code-review`. A skill foi traduzida do tracker para `docs/issues/`:
+  - a fronteira são os tickets com `status: ready` cujos `blocked_by` estão todos `done`;
+  - só tickets `type: AFK` vão para sub-agents, e os HITL voltam para o usuário;
+  - o merger marca o ticket com `status: done`;
+  - o PR draft só é aberto se o usuário pedir.
+- **`pr`** (model-invoked): template de descrição de PR com Summary (diagrama ou diff-sketch), Evidence (antes e depois) e Merge Danger (se a mudança é reversível e o raio de impacto). Inclui `CREDITS.md`.
+- **`retro`** (user-invoked): retrospectiva de uma sessão de agente. Propõe melhorias no ambiente: navegação, checks automáticos, coding standards, CLAUDE.md e economia de tools. Mantém o nome do upstream mesmo com o `/retro` do gstack, porque o gstack vai ser desinstalado.
+- Os catálogos foram atualizados: `src/claude/skills-common.md` lista as 3 skills novas, e `setup-claude` coloca `implement-spec` no grupo de workflow opcional.
+
+#### Corrigido
+
+- **`diagnosing-bugs`:** a Fase 6 mandava chamar `/improve-codebase-architecture`, que é user-invoked, então a chamada falhava. O hand-off foi removido e a fase agora se chama "Cleanup" (upstream `1dab982`).
+
+#### Alterado: re-copiados do upstream (com `GLOSSARY→CONTEXT` aplicado)
+
+- **`codebase-design`:** os sub-agents do design-it-twice começam com contexto novo.
+- **`domain-modeling`:** trigger novo (falar de terminologia, editar `CONTEXT.md` ou ADR).
+- **`improve-codebase-architecture`:** chamadas no formato `Call the Skill tool with "x"`; sub-agent com contexto novo.
+- **`wait-what`:** em repos com vários contextos, segue o `CONTEXT-MAP.md` até o `CONTEXT.md` certo.
+- **`wizard`:** correções no `template.sh` (readline, aspas no `.env`, symlinks, EOF, aviso do opener).
+- **`teach`:** os caminhos do workspace partem do diretório onde `/teach` rodou; a resposta certa do quiz muda de posição.
+- **`research`:** o agente de background começa com contexto novo.
+- **Só estilo** (sem travessão, chamadas explícitas ao Skill tool): `grill-me`, `grill-with-docs`, `prototype/{LOGIC,UI}.md`, `to-questionnaire`, `writing-for-agents` (inclusive o espelho em `.claude/skills/`) e `diagnosing-bugs/scripts/hitl-loop.template.sh`.
+
+#### Alterado: merge manual em forks
+
+- **`diagnosing-bugs`:** rebaseada no upstream, mantendo a descrição local. Ganhou um passo: quando o vermelho é forçado por mutação, um `diff` contra uma cópia limpa prova que a mutação entrou.
+- **`code-review`:**
+  - sub-agents começam com contexto novo;
+  - as duas chamadas saem juntas, em foreground;
+  - o eixo Standards procura todos os arquivos de padrões (`CODING_STANDARDS.md` e `CONTRIBUTING.md` são obrigatórios quando existem).
+- **`grilling`:** rebaseada no upstream (`---` entre as perguntas, cada pergunta escrita para "sim" aceitar a recomendação, sub-agent de fatos com contexto novo). O parágrafo do AskUserQuestion foi reinserido depois do bloco de formato.
+- **`tdd`:** cada seam proposto ganha uma linha dizendo o que ele pega e o que deixa passar; o ponteiro para `codebase-design` virou chamada ao Skill tool.
+- **`implement`:** diz o título do ticket antes de começar e pergunta se a referência for ambígua; `/tdd` virou chamada ao Skill tool.
+- **`handoff`:** ordem para achar o diretório temporário (`$TMPDIR`, senão `/tmp`, e `%TEMP%` no Windows); a seção "suggested skills" nomeia skills para o Skill tool.
+- **`wayfinder`:** os sub-agents de research começam com contexto novo. O ticket é resolvido pelo `type` do frontmatter, porque o corpo nunca diz o tipo.
+- **`to-tickets`:** a linha final aponta para `/implement-spec` como alternativa paralela ao `/implement`.
+
+#### Ignorado de propósito
+
+- O rename `CONTEXT.md` → `GLOSSARY.md` e a remoção de `resolving-merge-conflicts`.
+- Mecânica de tracker em `to-spec`, `to-tickets` e `wayfinder` (labels, sub-issues, PR de research).
+- Remoção de travessões dentro dos forks.
+- `chief-of-staff` e `software-factory` (ainda `in-progress`), `agents/openai.yaml` e o empacotamento de plugin.
+
+### Commits da branch (`main..HEAD`)
+
+- `759118a` **grilling:** responde as perguntas enumeráveis da fronteira pela UI do AskUserQuestion (fork deliberado).
+- `d8a6236` **grill-me / grill-with-docs:** descrições voltam a ser iguais às do upstream.
+- `9b0247c` Remove commands e agents que o upstream aposentou (`investigate*`, `open-pr`, `create-feature`, `review-*`, `code-reviewer`, `api-contract-checker`, `reviewing-code`). `trim` vira skill.
+- `8eff726` Sync com upstream `84fdeff`:
+  - `writing-great-skills` vira `writing-for-agents`;
+  - entram `wizard`, `wait-what` e `to-questionnaire`;
+  - `grilling` passa a perguntar em rounds de fronteira;
+  - `diagnosing-bugs` ganha a seção Redact.
+- `7a04b66` Sync com upstream `369c264`:
+  - rename de "design tree" para "decision tree";
+  - `grilling` generalizado;
+  - `wayfinder` passa a usar tickets de decisão;
+  - `improve-code-arch-md` é removida.
+- `f7bd517` O grupo de workflow vira o pipeline completo (`grill-with-docs` → `to-spec` → `to-tickets` → `implement`). `implement` faz 1 ticket com commit por fatia.
+- `8b4e6b7` Sync com upstream: rename para `to-spec` / `to-tickets`, e entram `wayfinder`, `implement` e `code-review`.

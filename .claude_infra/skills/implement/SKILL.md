@@ -4,9 +4,9 @@ description: "Implement ONE ticket (or spec slice) per invocation, committing sl
 disable-model-invocation: true
 ---
 
-Implement **one ticket per invocation**. If the user passes a ticket reference (a number like `0007` or a path), read the full ticket file from `docs/issues/`; if several are named, take the first — the rest wait for their own invocation.
+Implement **one ticket per invocation**. If the user passes a ticket reference (a number like `0007` or a path), read the full ticket file from `docs/issues/`; if several are named, take the first — the rest wait for their own invocation. State the ticket's title before starting. If the reference is ambiguous, ask.
 
-Break the ticket's work into vertical slices and work them one at a time, using /tdd where possible, at pre-agreed seams. Run typechecking and the relevant single test files regularly as you go.
+Break the ticket's work into vertical slices and work them one at a time, calling the Skill tool with "tdd" where possible, at pre-agreed seams. Run typechecking and the relevant single test files regularly as you go.
 
 **Commit to the current branch every time a slice is complete** — one commit per slice, not one batch commit at the end.
 

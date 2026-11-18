@@ -120,7 +120,7 @@ User invokes with a loose idea.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed.
 3. **Create the map** at `docs/issues/<effort-slug>/map.md`: Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the tickets you can specify now** as files beside the map — then wire `blocked_by` edges in a **second pass** (tickets need numbers before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a `/research` subagent to resolve it in parallel — findings saved under `assets/`, the `## Answer` written on the ticket, `status: resolved`, and a context pointer appended to the map's Decisions-so-far.
+5. **Fire the research subagents.** For each `research` ticket you just created, spin up a `/research` subagent with a fresh context window to resolve it in parallel — findings saved under `assets/`, the `## Answer` written on the ticket, `status: resolved`, and a context pointer appended to the map's Decisions-so-far.
 6. Stop — charting is one session's work; it hand-resolves nothing.
 
 ### Work through the map
@@ -129,6 +129,6 @@ User invokes with a map (a path under `docs/issues/`). A ticket is **optional** 
 
 1. Load the **map** — the low-res view, not every ticket body.
 2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: set `status: claimed` before any work.
-3. Resolve it — **zoom as needed**: read the full body of any related or resolved ticket on demand; invoke the skills the `## Notes` block names. If in doubt, use `/grilling` and `/domain-modeling`.
+3. Resolve it as the type its frontmatter `type` names (see [Ticket Types](#ticket-types)). Read the frontmatter, not just the body: the body never states the type. **Zoom as needed**: read the full body of any related or resolved ticket on demand; invoke the skills the `## Notes` block names. If in doubt, use `/grilling` and `/domain-modeling`.
 4. Record the resolution: write the answer as an `## Answer` section on the ticket, set `status: resolved`, and **append a context pointer** to the map's Decisions-so-far.
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals a ticket — this one or another — sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.

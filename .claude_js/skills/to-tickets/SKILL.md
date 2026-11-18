@@ -96,4 +96,4 @@ Or "None - can start immediately" if no blockers.
 
 Do NOT modify the parent spec/plan file.
 
-Work the **frontier** — any ticket whose blockers are all done — one ticket at a time with `/implement`, clearing context between tickets.
+Work the **frontier** — any ticket whose blockers are all done — one ticket at a time with `/implement`, clearing context between tickets, or the whole spec in one parallel run with `/implement-spec`.
