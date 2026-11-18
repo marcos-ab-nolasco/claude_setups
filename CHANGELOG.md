@@ -8,14 +8,14 @@ A fonte única é `src/`; as árvores `.claude_*` são geradas por `./build.sh`.
 
 Base: `main` @ `7dcdcf3`. Upstream sincronizado até `5863806` (mattpocock/skills).
 
-### Estado atual (2026-11-16)
+### Estado atual (2026-11-18)
 
 **Árvores geradas:** `.claude_py`, `.claude_js`, `.claude_fullstack`, `.claude_infra`.
 `./build.sh --check` passa nas quatro.
 
 | Camada | Skills |
 |---|---|
-| `_core` (30, todos os stacks) | caveman, codebase-design, code-review, diagnosing-bugs, domain-modeling, grilling, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, resolving-merge-conflicts, retro, revenue-centric-design, tdd, teach, thermo-nuclear-code-quality-review, to-questionnaire, to-spec, to-tickets, trim, wait-what, wayfinder, wizard, writing-for-agents, zoom-out |
+| `_core` (31, todos os stacks) | caveman, codebase-design, code-review, diagnosing-bugs, domain-modeling, grilling, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, mr, pr, prototype, research, resolving-merge-conflicts, retro, revenue-centric-design, tdd, teach, thermo-nuclear-code-quality-review, to-questionnaire, to-spec, to-tickets, trim, wait-what, wayfinder, wizard, writing-for-agents, zoom-out |
 | `_backend` (py + fullstack) | event-driven-arch, langchain-agentic |
 | `_py` / `_js` / `_fs` | overlays de `tdd` (`mocking.md`, `tests.md`) |
 | `_infra` | validating-configs |
@@ -29,10 +29,14 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 - **`grilling`.** Mantém um parágrafo próprio: as perguntas enumeráveis passam pelo AskUserQuestion.
 - **`implement`.** Faz 1 ticket por invocação, com um commit por fatia.
 - **Skills que o upstream apagou e nós mantemos:** `caveman`, `zoom-out`, `resolving-merge-conflicts`.
-- **Skills só nossas:** `revenue-centric-design`, `thermo-nuclear-code-quality-review`, `trim`, `event-driven-arch`, `langchain-agentic`, `validating-configs`.
+- **Skills só nossas:** `revenue-centric-design`, `thermo-nuclear-code-quality-review`, `trim`, `mr`, `event-driven-arch`, `langchain-agentic`, `validating-configs`.
 - **Sem equivalente aqui:** `ask-matt`, `setup-matt-pocock-skills`, `triage`, `misc/*` e `in-progress/*` do upstream.
 
-### Não commitado: sync upstream `84fdeff` → `5863806` (135 commits)
+### Skill `mr`
+
+- **`mr`** (user-invoked): a variante GitLab do `pr`. Lê o template em `.gitlab/merge_request_templates/` (o `Default.md`, ou o único arquivo da pasta) e preenche o template com o diff até o branch alvo. Põe no corpo três coisas: uma view, a evidência (antes e depois) e o merge danger. Depois roda o `trim`, reescreve a prosa em português (ASD-STE100 + Zinsser), faz o push sem force e abre o MR como **draft**. Se o branch já tem MR aberto, a skill troca só a descrição. Veio de uma cópia local de projeto, sem mudanças. Entra no `_core`, então vale para os quatro stacks.
+
+### Sync upstream `84fdeff` → `5863806` (`99790ee`, 135 commits)
 
 #### Adicionado
 
@@ -83,6 +87,7 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 
 ### Commits da branch (`main..HEAD`)
 
+- `99790ee` Sync com upstream `5863806`: entram `implement-spec`, `pr` e `retro`; `diagnosing-bugs` perde o hand-off quebrado da Fase 6; merges manuais nos forks.
 - `759118a` **grilling:** responde as perguntas enumeráveis da fronteira pela UI do AskUserQuestion (fork deliberado).
 - `d8a6236` **grill-me / grill-with-docs:** descrições voltam a ser iguais às do upstream.
 - `9b0247c` Remove commands e agents que o upstream aposentou (`investigate*`, `open-pr`, `create-feature`, `review-*`, `code-reviewer`, `api-contract-checker`, `reviewing-code`). `trim` vira skill.

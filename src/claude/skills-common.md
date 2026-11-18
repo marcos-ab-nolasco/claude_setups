@@ -11,6 +11,7 @@
 ### Shared
 - `code-review` — review em dois eixos do diff desde um ponto fixo: Standards (padrões documentados do repo + smells de Fowler) e Spec (ticket/spec de origem em `docs/issues/`), em sub-agents paralelos com contexto novo
 - `pr` — template de descrição de PR: Summary (diagrama/diff-sketch), Evidence (antes/depois), Merge Danger (porta de 1 ou 2 vias + blast radius)
+- `mr` — preenche o template de MR do GitLab (`.gitlab/merge_request_templates/`) com view, evidência e merge danger; passa `trim`, reescreve em PT-BR e abre o MR como draft (user-invoked)
 - `research` — pesquisa uma questão em fontes primárias via background agent; salva achados em markdown no repo, com citações
 - `tdd` — red-green-refactor em seams pré-acordados; delega design de interface ao `/codebase-design`
 - `diagnosing-bugs` — debug loop (reproduce → minimise → hypothesise → instrument → fix → regression-test)
