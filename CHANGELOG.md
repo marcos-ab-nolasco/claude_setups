@@ -53,7 +53,15 @@ Portada de um CLAUDE.md pessoal de terceiro. Só entrou o que o agente não desc
   - 1 bump por MR em commit próprio, com fix de review em commit novo;
   - na review, versão só é achado sem bump ou com nível errado, e pin de dep pela branch do MR é deliberado;
   - higiene entre repos (`origin/main` depois de `fetch`, path absoluto, instalar a dep interna e ler o código).
-- **`src/claude/work-uv.md`** (`py` e `fullstack`): receita do uv para `HTTP Basic: Access denied` em dep git. Só vale com `requirements/requirements-dev.txt`.
+- **`src/claude/work-uv.md`** (`py` e `fullstack`): ordem de instalação das deps.
+  1. `uv sync`, com `--extra dev` quando o dev é extra.
+  2. No `HTTP Basic: Access denied` de dep git, `uv lock --upgrade` + `uv sync`, sem commitar o lock quando ele é versionado.
+  3. Se ainda falhar (o caso típico é um `.venv` que o uv não criou, e ele não é recriado):
+     - desfazer no lock o que os passos 1 e 2 fizeram: apagar o `uv.lock` que eles criaram, ou `git checkout` no versionado;
+     - instalar pelo script do próprio repo em `scripts/`;
+     - sem script, parar e reportar.
+
+  Substitui a receita original (`uv pip sync` do requirements), que deixava o `.venv` fora do `uv.lock` e não cobria repos só com `uv.lock`.
 - **`behavior.md`**: nomes por extenso (`key`, não `k`).
 - **`setup-claude`**: o host do remote decide (`gitlab.com` = trabalho; outro host = pessoal; sem remote, pergunta). Em projeto pessoal, remove a seção `## Work conventions`. No fluxo de atualizar, compara a seção com a do build.
 - **Ficou de fora de propósito:**
