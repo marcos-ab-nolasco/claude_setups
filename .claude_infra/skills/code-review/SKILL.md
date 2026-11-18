@@ -57,6 +57,16 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
 
+Both prompts carry the **rigor bar** below, pasted in full; the sub-agents have no other access to it.
+
+> Every finding, and every "ok", goes one step further before you report it:
+>
+> - **Refute it first.** Ask why the author may be right; report only what survives.
+> - **Follow the data to its origin**: who produces it, who translates it, who consumes it, across repos when it crosses one, before calling a value wrong.
+> - **Names are claims.** A name, label, or comment, the author's included, is checked against the source it points at.
+> - **"Works today" is half the check.** Ask how the next change breaks it and whether CI catches that; run the test or type check on the hypothesis when you can.
+> - **Research what research settles.** A doubt that the code, the docs, or a command can answer gets answered, not handed back as a question.
+
 **Standards sub-agent prompt** — include:
 
 - The full diff command and commit list.

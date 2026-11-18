@@ -25,6 +25,9 @@ grupo de workflow `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `impl
 (todos os stacks) · `langchain-agentic`, `event-driven-arch` (só `py`/`fullstack`).
 O stack `infra` não tem skills opcionais de backend.
 
+Seção `## Work conventions` do `CLAUDE.md` (fragmentos `work` + `work-uv` nos stacks Python):
+sempre no build; removida se o alvo é projeto pessoal.
+
 ## Workflow
 
 ### 1. Validar ambiente
@@ -67,7 +70,17 @@ AskUserQuestion (single-select): Python / JS / Fullstack / Infra → define `sta
 Sinal de `infra`: repo de config (Docker Compose + YAML de observabilidade) sem
 manifest de linguagem (`pyproject.toml`/`package.json`/etc.).
 
-### N2. Skills opcionais
+### N2. Projeto de trabalho?
+
+```bash
+git -C <target> remote get-url origin 2>/dev/null
+```
+
+- Host `gitlab.com` → trabalho.
+- Outro host (`github.com`, ...) → pessoal.
+- Sem remote → AskUserQuestion (single-select): "É projeto de trabalho?" Sim / Não.
+
+### N3. Skills opcionais
 
 AskUserQuestion (multi-select, **todos os tipos**) — workflow em markdown local (`docs/issues/`):
 - Workflow grelha→spec→tickets→implement (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `implement-spec`)
@@ -77,7 +90,7 @@ AskUserQuestion (multi-select, skip se `js` ou `infra`) — Python ou Fullstack:
 - LangChain / RAG / agents (`langchain-agentic`)
 - Event-driven architecture (`event-driven-arch`)
 
-### N3. Montar a config
+### N4. Montar a config
 
 ```bash
 ./build.sh <stack> <target>/.claude
@@ -86,7 +99,10 @@ rm -rf <target>/.claude/songs
 
 `build.sh` monta skills/settings.json e o `CLAUDE.md` (concatenado dos fragmentos).
 
-### N4. Remover skills não selecionadas
+### N5. Remover o que não se aplica
+
+Projeto pessoal: Edit tool remove a seção `## Work conventions` inteira de `<target>/.claude/CLAUDE.md`,
+do heading até o próximo `## `.
 
 Para cada skill opcional **não** selecionada:
 
@@ -98,9 +114,9 @@ Usar Edit tool para remover as linhas correspondentes em `<target>/.claude/CLAUD
 Se todo o grupo de workflow (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `wayfinder`) for removido, remover também a subseção `### Workflow (opcional)`.
 Se ambas as backend skills forem removidas, remover a subseção final (`### Python` / `### Backend (Python/FastAPI)`).
 
-### N5. Confirmar
+### N6. Confirmar
 
-Reportar: destino, stack, skills incluídas, skills removidas.
+Reportar: destino, stack, trabalho sim/não, skills incluídas, skills removidas.
 
 ---
 
@@ -135,6 +151,8 @@ grep -cE '^## Infra Patterns' <target>/.claude/CLAUDE.md
 - Só backend → `py` · só frontend → `js`
 - Inconclusivo / conflitante → perguntar ao usuário (single-select Python/JS/Fullstack/Infra).
 
+Trabalho ou pessoal: mesmo teste de remote do [N2](#n2-projeto-de-trabalho).
+
 ### U2. Montar referência fresca e comparar (CONTEÚDO, não só nomes)
 
 ```bash
@@ -151,6 +169,13 @@ conteúdo divergente. Categorizar o output do `diff -rq` em:
 - **Com drift** — "Files ... differ" ou `.md` órfãos dentro de uma skill presente nos dois
 - **Idênticas** — não aparecem no diff: não tocar
 
+Projeto de trabalho: comparar também a seção `## Work conventions`.
+
+```bash
+work() { awk '/^## Work conventions$/{f=1;print;next} f&&/^## /{exit} f' "$1"; }
+diff <(work /tmp/setup-claude-ref/CLAUDE.md) <(work <target>/.claude/CLAUDE.md)
+```
+
 ### U3. Confirmar ações
 
 AskUserQuestion (multi-select):
@@ -158,6 +183,7 @@ AskUserQuestion (multi-select):
 - **Skills ausentes da referência — remover?**
 - **Skills com drift de conteúdo — atualizar pra versão atual?** (substitui o dir
   inteiro: atualiza SKILL.md e remove `.md` órfãos que migraram pra outras skills)
+- **Seção `## Work conventions` ausente ou divergente — trocar pela do build?** (só projeto de trabalho)
 
 ### U4. Executar
 
@@ -169,7 +195,9 @@ rm -rf <target>/.claude/skills/<skill> && \
 ```
 
 Usar Edit tool para atualizar as referências de skills no `<target>/.claude/CLAUDE.md`
-(adicionar linhas das novas, remover as das removidas). Depois: `rm -rf /tmp/setup-claude-ref`.
+(adicionar linhas das novas, remover as das removidas). Seção de trabalho aceita: Edit tool
+troca a `## Work conventions` do alvo pela da referência, ou insere a da referência logo após `## Git Workflow`.
+Depois: `rm -rf /tmp/setup-claude-ref`.
 
 ### U5. Confirmar
 

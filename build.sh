@@ -39,12 +39,14 @@ layers_for() {
 
 # CLAUDE.md is one file, so it is assembled by concatenating ordered fragments
 # from src/claude/ (shared blocks stored once; stack-specific under py/js/fs/).
+# work (+ work-uv on Python stacks) is the `## Work conventions` section: in
+# every build, stripped by setup-claude from personal (non-GitLab) targets.
 claude_frags_for() {
   case "$1" in
-    py)        echo "py/git-workflow behavior py/principles python-patterns skills-common py/skills-tail" ;;
-    js)        echo "js/git-workflow behavior js/principles nextts-patterns skills-common" ;;
-    fullstack) echo "fs/project-structure fs/git-workflow behavior fs/principles python-patterns nextts-patterns skills-common fs/skills-tail" ;;
-    infra)     echo "infra/git-workflow behavior infra/principles infra-patterns skills-common infra/skills-tail" ;;
+    py)        echo "py/git-workflow work work-uv behavior py/principles python-patterns skills-common py/skills-tail" ;;
+    js)        echo "js/git-workflow work behavior js/principles nextts-patterns skills-common" ;;
+    fullstack) echo "fs/project-structure fs/git-workflow work work-uv behavior fs/principles python-patterns nextts-patterns skills-common fs/skills-tail" ;;
+    infra)     echo "infra/git-workflow work behavior infra/principles infra-patterns skills-common infra/skills-tail" ;;
     *) return 1 ;;
   esac
 }

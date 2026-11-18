@@ -3,6 +3,32 @@
 - Subjects: max 72 chars, imperative mood
 - No "Claude Code" in messages
 
+## Work conventions
+
+### Commits and version
+- Subject `type(scope): summary`, scope required, all in English: `fix(auth): retry the token refresh once before failing`.
+- The message describes the change and nothing else: no `Co-Authored-By` trailer, no AI attribution.
+- Semver `x.Y.z`. `z`: data only (a message text, a setting value, an item in a list or map). `Y`: any logic (a new branch, a condition, error handling) or more than a few lines, `fix` commits included. `x`: an app-wide change, rare. Torn between `z` and `Y`: `Y`.
+- One bump per MR, in its own commit: `build(version): bump version to X.Y.Z`. Review-fix rounds add new commits on top, with no amend and no second bump.
+- In review, version is a finding only when the MR has no bump or the bump level misreads the change. Collisions with `main` or another open MR are team practice: whoever merges later rebumps.
+- A dep pinned to its own MR branch (`some-lib @ git+https://...@feat/...`) is deliberate. It is a finding only when the branch is wrong or the commit is missing.
+
+### Across repos
+- Before stating what another repo does, `git -C <repo> fetch` and read `origin/main`: local checkouts lag months behind.
+- Link a file in another repo by its absolute path, at the local checkout's line. If that spot differs from `origin/main`, say so.
+- An internal package (a dependency built from another repo of the team) missing from `.venv` whose code would change your conclusion: install it and read the real code. For another branch's version, use a worktree of `origin/<branch>` outside the checkout. Report "could not check" only after the install fails, naming what failed.
+
+### uv and internal git deps
+`uv sync`, `uv run` or `uv pip install -e .` failing on a GitLab dep with `HTTP Basic: Access denied` / `Authentication failed` is a uv bug; the token is fine. With `requirements/requirements-dev.txt` in the repo:
+
+```bash
+uv venv
+uv pip sync requirements/requirements-dev.txt   # every dep, git ones included
+uv pip install -e . --no-deps                   # the package itself, no re-resolve
+```
+
+A repo with only `uv.lock` has no such file, and `uv export` drops the embedded credentials: stop and report the error.
+
 ## Behavior
 
 ### Think Before Coding
@@ -20,6 +46,7 @@
 ### Surgical Changes
 - Touch only what the task requires. Don't improve adjacent code.
 - Match existing style, even if you'd do it differently.
+- Spell names out: `key`, `message`, `rule_actions` over `k`, `msg`, `ra`.
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't delete pre-existing dead code unless asked — mention it instead.
 

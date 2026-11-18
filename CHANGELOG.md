@@ -28,6 +28,7 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 - **Glossário `CONTEXT.md`.** O upstream renomeou para `GLOSSARY.md` / `GLOSSARY-MAP.md`. Nós mantemos `CONTEXT.md` / `CONTEXT-MAP.md` / `CONTEXT-FORMAT.md` porque cerca de 10 projetos consumidores já usam esse nome. Exceção: `teach/GLOSSARY-FORMAT.md` é outro conceito (o glossário do aprendiz) e fica como está.
 - **`grilling`.** Mantém um parágrafo próprio: as perguntas enumeráveis passam pelo AskUserQuestion.
 - **`implement`.** Faz 1 ticket por invocação, com um commit por fatia.
+- **`code-review`.** Os dois sub-agents recebem uma **rigor bar** própria: tentar derrubar o achado antes de reportar, seguir o dado até a origem, conferir nomes na fonte, perguntar como a próxima mudança quebra o código e pesquisar em vez de devolver dúvida.
 - **Skills que o upstream apagou e nós mantemos:** `caveman`, `zoom-out`, `resolving-merge-conflicts`.
 - **Skills só nossas:** `revenue-centric-design`, `thermo-nuclear-code-quality-review`, `trim`, `mr`, `event-driven-arch`, `langchain-agentic`, `validating-configs`.
 - **Sem equivalente aqui:** `ask-matt`, `setup-matt-pocock-skills`, `triage`, `misc/*` e `in-progress/*` do upstream.
@@ -35,6 +36,24 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 ### Skill `mr`
 
 - **`mr`** (user-invoked): a variante GitLab do `pr`. Lê o template em `.gitlab/merge_request_templates/` (o `Default.md`, ou o único arquivo da pasta) e preenche o template com o diff até o branch alvo. Põe no corpo três coisas: uma view, a evidência (antes e depois) e o merge danger. Depois roda o `trim`, reescreve a prosa em português (ASD-STE100 + Zinsser), faz o push sem force e abre o MR como **draft**. Se o branch já tem MR aberto, a skill troca só a descrição. Veio de uma cópia local de projeto, sem mudanças. Entra no `_core`, então vale para os quatro stacks.
+
+### Seção `## Work conventions` no CLAUDE.md gerado
+
+Portada de um CLAUDE.md pessoal de terceiro. Só entrou o que o agente não descobre olhando o repo. O resto era ferramenta pessoal do autor: hub de tasks, chat, crons, scripts, memória externa, métricas e um mapa de fluxo de domínio.
+
+- **`src/claude/work.md`** (todos os stacks), logo após `## Git Workflow`:
+  - commits `tipo(escopo): resumo` em inglês, sem trailer de IA;
+  - semver (`z` só dado, `Y` qualquer lógica, inclusive `fix`);
+  - 1 bump por MR em commit próprio, com fix de review em commit novo;
+  - na review, versão só é achado sem bump ou com nível errado, e pin de dep pela branch do MR é deliberado;
+  - higiene entre repos (`origin/main` depois de `fetch`, path absoluto, instalar a dep interna e ler o código).
+- **`src/claude/work-uv.md`** (`py` e `fullstack`): receita do uv para `HTTP Basic: Access denied` em dep git. Só vale com `requirements/requirements-dev.txt`.
+- **`behavior.md`**: nomes por extenso (`key`, não `k`).
+- **`setup-claude`**: o host do remote decide (`gitlab.com` = trabalho; outro host = pessoal; sem remote, pergunta). Em projeto pessoal, remove a seção `## Work conventions`. No fluxo de atualizar, compara a seção com a do build.
+- **Ficou de fora de propósito:**
+  - "não pushar nunca", que contradiz o passo 5 da `mr`;
+  - validar sempre na imagem Docker;
+  - o estilo de resposta do autor, que é preferência pessoal.
 
 ### Sync upstream `84fdeff` → `5863806` (`99790ee`, 135 commits)
 

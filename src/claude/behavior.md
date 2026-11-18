@@ -15,6 +15,7 @@
 ### Surgical Changes
 - Touch only what the task requires. Don't improve adjacent code.
 - Match existing style, even if you'd do it differently.
+- Spell names out: `key`, `message`, `rule_actions` over `k`, `msg`, `ra`.
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't delete pre-existing dead code unless asked — mention it instead.
 
