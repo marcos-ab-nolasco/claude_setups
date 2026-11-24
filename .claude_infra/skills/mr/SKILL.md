@@ -27,7 +27,7 @@ Fill every placeholder of the template from the change. Describe the change as i
 - Tick a checklist line only when you verified it in this session.
 - GitLab variables (`%{...}`) stay as written.
 
-Three things go in the body. Each goes in the template section closest to it; when no section is close, it goes in the template's free section (notes, observations).
+Two things go in the body. Tests reach the body only as ticked checklist lines.
 
 **View** — in the section that describes the solution. Pick the smallest view that makes the key point clear, next to the short text it supports:
 
@@ -42,18 +42,23 @@ Three things go in the body. Each goes in the template section closest to it; wh
 
 Keep only the calls, files, states, and boundaries the reviewer needs. One view is usual; several are rare.
 
-**Evidence** — proof that the change works, as a before and an after. A screenshot when the change is visual; else execution: the exact test that failed and now passes, or console output.
+**Merge danger** — in the template's free section (notes, observations); a template without one takes it at the end of the body. Write this heading and these two labels:
 
-**Merge danger** — two lines:
+```markdown
+### Perigo do merge
 
-- **Door:** one-way or two-way. Cheap to roll back is two-way; a destructive or hard-to-reverse change is one-way.
-- **Blast radius:** one word for the scope of impact, then the ramifications worth naming (broken consumers, changed contracts, data).
+- **Porta:** mão única | mão dupla
+- **Raio de impacto:** ...
+```
 
-Done when no placeholder you can fill is left and all three are in the body.
+- **Porta:** cheap to roll back is `mão dupla`; a destructive or hard-to-reverse change is `mão única`.
+- **Raio de impacto:** one word for the scope of impact, then the ramifications worth naming (broken consumers, changed contracts, data).
+
+Done when no placeholder you can fill is left and both are in the body.
 
 ## 3. Trim
 
-Run the `trim` skill on the prose you wrote. Views, evidence output, and the template's own lines are outside the cut.
+Run the `trim` skill on the prose you wrote. Views and the template's own lines are outside the cut.
 
 ## 4. Rewrite
 
@@ -62,7 +67,7 @@ Rewrite the prose in Brazilian Portuguese under two disciplines:
 - **ASD-STE100**: one idea per sentence, at most 20 words; active voice; one word for one meaning, the same word every time; verbs in place of nominalisations.
 - **Zinsser**: cut every word that does no work; prefer the plain word; write for a reader who was not in the room.
 
-Code, identifiers, and domain terms keep their spelling.
+Code, identifiers, domain terms, and the `Perigo do merge` heading and labels keep their spelling.
 
 Done when every sentence you wrote passes both.
 
