@@ -62,7 +62,7 @@ Portada de um CLAUDE.md pessoal de terceiro. Só entrou o que o agente não desc
      - sem script, parar e reportar.
 
   Substitui a receita original (`uv pip sync` do requirements), que deixava o `.venv` fora do `uv.lock` e não cobria repos só com `uv.lock`.
-- **`behavior.md`**: nomes por extenso (`key`, não `k`).
+- **`behavior.md`**: volta ao texto literal das diretrizes do Karpathy (seções 1–4), sem o preâmbulo e o rodapé, que falam com o leitor humano. A versão encurtada tinha perdido os testes checáveis ("every changed line should trace directly to the user's request", "would a senior engineer say this is overcomplicated?"), o "loop until verified", a linha de calibração para tarefas triviais e os títulos-guia. Também tinha trocado "no error handling for impossible scenarios" por "no error handling that wasn't requested", o que proíbe tratar falhas possíveis. Acréscimo nosso, fora da numeração: `### Naming`, nomes por extenso (`key`, não `k`).
 - **`setup-claude`**: o host do remote decide (`gitlab.com` = trabalho; outro host = pessoal; sem remote, pergunta). Em projeto pessoal, remove a seção `## Work conventions`. No fluxo de atualizar, compara a seção com a do build.
 - **Ficou de fora de propósito:**
   - "não pushar nunca", que contradiz o passo 5 da `mr`;
