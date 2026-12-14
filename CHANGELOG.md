@@ -43,6 +43,14 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 - O exemplo canônico (`exemplo.md`) é um caso inventado: reembolso de viagem com subtetos. Ele mantém a forma do erro que ensina: a regra reconstrói um total a partir de colunas de excesso, só iguala o invariante quando nenhuma faixa estourou ou nenhuma tem folga, e os testes originais nunca saíam dessa condição.
 - A skill é agnóstica: o exemplo e as listas de fontes não citam dono, projeto, ticket ou pacote interno. O glossário é procurado em `CONTEXT.md`, como na `domain-modeling`.
 
+### Formato `AGENTS.md` no `setup-claude`
+
+- **`./build.sh --agents-md <stack> <out>`**: monta o `.claude/` sem `CLAUDE.md` (apaga um antigo) e imprime no stdout as seções do build para o `AGENTS.md`: `## Git Workflow`, `## Work conventions` e `## Behavior`. Princípios, padrões de stack e o catálogo de skills ficam de fora: as convenções vêm do código e da config do projeto, e a descrição de cada skill já a apresenta. As árvores `.claude_*` e o `--check` não mudam.
+- **`setup-claude`** detecta o formato atual e, sem ele, pergunta (`agents` ou `claude`). O Claude Code só carrega o `AGENTS.md` quando o projeto não tem `CLAUDE.md`, então o formato `agents` nunca gera um, e o passo 3 acusa o conflito quando os dois existem. O passo N7 compõe o `AGENTS.md` com ponteiros (docs de escopo, ADRs, glossário), guardas (o que publica, cobra ou age numa conta externa), convenções que a config não mostra e a convenção de commits do histórico. Num `AGENTS.md` existente, preserva as seções do projeto e troca só as do build.
+- **Glossário no formato `agents`**: o que existir; sem nenhum, `GLOSSARY.md`. Nome diferente de `CONTEXT.md` ganha uma linha de alias no `AGENTS.md`, e as skills continuam com `CONTEXT.md`.
+- **Fluxo de atualizar** compara também a seção `## Behavior`, nos dois formatos. Projetos gerados antes da volta do texto do Karpathy aparecem com divergência nessa seção.
+- **Correção**: o snippet que comparava a `## Work conventions` usava `"$1"`, e a substituição de argumentos da skill trocava esse `$1` por uma palavra do argumento. Os snippets agora não usam parâmetros posicionais.
+
 ### Seção `## Work conventions` no CLAUDE.md gerado
 
 Portada de um CLAUDE.md pessoal de terceiro. Só entrou o que o agente não descobre olhando o repo. O resto era ferramenta pessoal do autor: hub de tasks, chat, crons, scripts, memória externa, métricas e um mapa de fluxo de domínio.

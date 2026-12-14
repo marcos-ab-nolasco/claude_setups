@@ -19,8 +19,11 @@ cp -r .claude_infra/     <project>/.claude   # Infra / observability (Docker + Y
 ```
 
 Or use the **`setup-claude`** skill from this repo's own config — it asks for the
-project type and optional skills, then assembles the config into your target (and
-can later resync skills into an existing `.claude/`).
+project type, the instructions format and optional skills, then assembles the config
+into your target (and can later resync skills into an existing `.claude/`). The
+instructions go either to `.claude/CLAUDE.md` (full: stack patterns + skill catalog)
+or to a lean root `AGENTS.md` (project pointers and guards + git + behavior), which
+Claude Code loads only when the project has no `CLAUDE.md`.
 
 The skill catalog for each stack lives in that tree's `CLAUDE.md` (the `## Skills`
 section) — that's the source of truth, not this README.
@@ -65,6 +68,7 @@ is concatenated from ordered fragments under `src/claude/`.
 |---|---|
 | `./build.sh` | regenerate all committed trees from `src/` |
 | `./build.sh <stack> <dir>` | assemble one stack (`py`/`js`/`fullstack`/`infra`) into `<dir>` |
+| `./build.sh --agents-md <stack> <dir>` | same, without `CLAUDE.md`; prints the base `AGENTS.md` sections to stdout |
 | `./build.sh --check` | build to temp, diff vs committed trees; non-zero on drift |
 
 Run `./build.sh --check` before committing (or wire it into a pre-commit hook /

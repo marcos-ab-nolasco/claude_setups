@@ -18,6 +18,9 @@
 #   ./build.sh                 regenerate all committed trees
 #   ./build.sh <stack> <out>   assemble one stack into <out> (used by setup-claude)
 #                              stack ∈ {py, js, fullstack, infra}
+#   ./build.sh --agents-md <stack> <out>
+#                              same, minus CLAUDE.md (a stale one is removed);
+#                              prints the base AGENTS.md sections to stdout
 #   ./build.sh --check         build to temp dirs, diff vs committed trees;
 #                              exit 1 on any drift (source of truth guard)
 #
@@ -51,6 +54,21 @@ claude_frags_for() {
   esac
 }
 
+# AGENTS.md mode: the project's instructions live in <project>/AGENTS.md, which
+# Claude Code loads only when the project has no CLAUDE.md. The build emits just
+# the generic sections; setup-claude adds the project's own. Principles, stack
+# patterns and the skills list stay out: conventions come from the project's own
+# code and config, and each skill's description already lists it.
+agents_frags_for() {
+  case "$1" in
+    py)        echo "py/git-workflow work work-uv behavior" ;;
+    js)        echo "js/git-workflow work behavior" ;;
+    fullstack) echo "fs/git-workflow work work-uv behavior" ;;
+    infra)     echo "infra/git-workflow work behavior" ;;
+    *) return 1 ;;
+  esac
+}
+
 tree_for() {
   case "$1" in
     py)        echo ".claude_py" ;;
@@ -61,14 +79,15 @@ tree_for() {
   esac
 }
 
-# assemble <stack> <outdir>
+# assemble <stack> <outdir> [claude|agents]
 assemble() {
-  local stack="$1" out="$2" layer
+  local stack="$1" out="$2" mode="${3:-claude}" layer
   mkdir -p "$out"
   for m in "${MANAGED[@]}"; do rm -rf "${out:?}/$m"; done
   for layer in $(layers_for "$stack"); do
     cp -rf "$SRC/$layer/." "$out/"
   done
+  [[ "$mode" == claude ]] || return 0
   local frag
   : > "$out/CLAUDE.md"
   for frag in $(claude_frags_for "$stack"); do
@@ -92,6 +111,18 @@ if [[ "${1:-}" == "--check" ]]; then
     fi
   done
   exit $rc
+fi
+
+if [[ "${1:-}" == "--agents-md" ]]; then
+  if [[ -z "${2:-}" || -z "${3:-}" ]]; then
+    echo "usage: ./build.sh --agents-md <stack> <out>" >&2
+    exit 2
+  fi
+  frags="$(agents_frags_for "$2")" || { echo "unknown stack: $2" >&2; exit 1; }
+  assemble "$2" "$3" agents
+  for frag in $frags; do cat "$SRC/claude/$frag.md"; done
+  echo "assembled '$2' into $3 without CLAUDE.md; base AGENTS.md on stdout" >&2
+  exit 0
 fi
 
 if [[ -n "${1:-}" && -n "${2:-}" ]]; then
