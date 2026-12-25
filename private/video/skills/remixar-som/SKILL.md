@@ -1,6 +1,6 @@
 ---
 name: remixar-som
-description: "Remixa qualquer som: música (com ou sem voz), instrumental, fala, áudio de WhatsApp, efeito ou barulho solto, em áudio ou vídeo. Ouve o material (andamento, mesmo quando varia, compasso de 3 ou 4, tom, acorde de cada compasso, frases de voz, pedaços do som), separa voz, bateria e baixo, monta um arranjo em partes (intro, subida, drop, respiro, final) no estilo pedido (trap, phonk, funk, house, techno, hardstyle, drum and bass, reggaeton, lofi, synthwave, disco, ambiente, trailer, lento com eco, acelerado, ou um estilo próprio), sintetiza bateria, baixo e acordes no tom da música, picota a voz e a usa como refrão, mixa com volume de lançamento e devolve o remix em wav e mp3 (ou mp4 com o vídeo cortado no ritmo), os canais separados e um arquivo com cada batida para sincronizar vídeo. Use sempre que pedirem remix, remixar, versão funk/phonk/trap/lofi de algo, transformar uma fala ou um meme em música, 'slowed + reverb', 'sped up', nightcore, beat com a minha voz, trilha a partir de um som, ou deixar um áudio 'mais épico' — mesmo sem dizer 'remix'."
+description: "Remixa música, fala, áudio de WhatsApp ou barulho num estilo (trap, phonk, funk, house, lofi, trailer...): separa a voz, toca bateria, baixo e acordes no tom e entrega wav, mp3, canais e batidas.json para cortar vídeo no ritmo. Use para remix, versão de um gênero, 'slowed + reverb', 'sped up', nightcore ou transformar fala e meme em música."
 ---
 
 # Remix
