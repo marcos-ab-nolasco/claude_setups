@@ -1,0 +1,8 @@
+{
+  "name": "video-3-sonoplastia",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Acha cortes, clarões e movimentos num vídeo e monta a mixagem: efeitos no tempo certo, trilha e volume medidos.",
+  "engines": { "node": ">=20" }
+}

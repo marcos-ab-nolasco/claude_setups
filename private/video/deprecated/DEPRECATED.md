@@ -5,10 +5,15 @@ Não use, não edite e não ofereça em projetos. Serve de referência e de base
 
 | Original (aqui) | Sucessora (`../skills/`) |
 |---|---|
-| `clonar-estilo` | `copiar-edicao` |
-| `corte-automatico` | `cortar-fala` |
-| `filme-epico` | `filme-cinema` |
-| `produto-3d` | `estudio-3d` |
-| `reels-motion` | `motion-curto` |
+| `clonar-estilo` | `video-2-copiar-edicao` |
+| `corte-automatico` | `video-1-cortar-fala` |
+| `filme-epico` | `video-2-filme-particulas` |
+| `produto-3d` | `video-2-estudio-3d` |
+| `reels-motion` | `video-2-motion-curto` |
 | `remix` | `remixar-som` |
-| `som-de-cinema` | `sonoplastia` |
+| `som-de-cinema` | `video-3-sonoplastia` |
+
+## Só referência (não obsoleto)
+
+`motion-studio/`, guardado em 25/12/2026: `SKILL.md` (declara MIT; veio sem `references/`, `scripts/` e `assets/`), dois arquivos de
+prompts e o artigo de @seeconvm no X. O artigo é do autor: uso privado, não publicar.
