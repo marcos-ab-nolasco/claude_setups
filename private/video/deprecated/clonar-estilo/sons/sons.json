@@ -1,0 +1,72 @@
+{
+ "whoosh_curto": {
+  "uso": "transição rápida / whip",
+  "pico_s": 0.288,
+  "duracao_s": 0.4
+ },
+ "whoosh_longo": {
+  "uso": "transição lenta, troca de cena",
+  "pico_s": 0.702,
+  "duracao_s": 0.9
+ },
+ "swish": {
+  "uso": "texto ou elemento deslizando",
+  "pico_s": 0.168,
+  "duracao_s": 0.28
+ },
+ "pop": {
+  "uso": "legenda/título/ícone aparecendo",
+  "pico_s": 0.0,
+  "duracao_s": 0.12
+ },
+ "pop_grave": {
+  "uso": "elemento maior aparecendo",
+  "pico_s": 0.0,
+  "duracao_s": 0.16
+ },
+ "clique": {
+  "uso": "clique de mouse/UI, foto aparecendo",
+  "pico_s": 0.0,
+  "duracao_s": 0.04
+ },
+ "tick": {
+  "uso": "contador, item de lista",
+  "pico_s": 0.0,
+  "duracao_s": 0.02
+ },
+ "impacto": {
+  "uso": "corte forte, revelação, número grande",
+  "pico_s": 0.0,
+  "duracao_s": 0.9
+ },
+ "boom": {
+  "uso": "abertura / título principal",
+  "pico_s": 0.0,
+  "duracao_s": 1.6
+ },
+ "riser": {
+  "uso": "subida antes de uma virada (termina no corte)",
+  "pico_s": 1.6,
+  "duracao_s": 1.6
+ },
+ "flash": {
+  "uso": "clarão branco",
+  "pico_s": 0.0,
+  "duracao_s": 0.7
+ },
+ "glitch": {
+  "uso": "transição glitch",
+  "pico_s": 0.0,
+  "duracao_s": 0.3
+ },
+ "ding": {
+  "uso": "acerto, check, notificação",
+  "pico_s": 0.0,
+  "duracao_s": 1.2
+ },
+ "digitar": {
+  "uso": "texto sendo digitado",
+  "pico_s": 0.0,
+  "duracao_s": 0.9
+ }
+}

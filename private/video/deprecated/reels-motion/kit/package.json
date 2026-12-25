@@ -1,0 +1,9 @@
+{
+  "name": "reels-motion",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Motor de reels em motion: voz, legenda palavra por palavra e cenas que entram na palavra falada.",
+  "dependencies": { "puppeteer-core": "^25.0.0" },
+  "engines": { "node": ">=20" }
+}

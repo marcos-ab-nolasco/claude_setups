@@ -1,0 +1,6 @@
+# Uma frase por linha. A primeira é o gancho: abre uma pergunta e não entrega a resposta.
+# Opcional: "@4.2" no começo marca o segundo em que a frase entra; "[0.8]" no fim, a pausa depois dela.
+Por que você parou neste vídeo?
+Porque alguma coisa mexeu.
+E virou outra coisa.
+Sem nenhum corte.

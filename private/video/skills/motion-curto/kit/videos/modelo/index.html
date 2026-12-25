@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reel</title><style>
+/* "Fina" é a Inter no corte de título (opsz 32): desenho leve e fechado, para letra pequena e elegante. Fonte nova: ponha o arquivo em fontes/, declare aqui e some em FILME.fontes. */
+@font-face{font-family:Fina;font-weight:100 900;src:url(../../fontes/Inter-VF.ttf);font-variation-settings:"opsz" 32}
+@font-face{font-family:Serifa;src:url(../../fontes/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Grotesca;font-weight:300;src:url(../../fontes/SpaceGrotesk-Light.ttf)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}#palco canvas{position:absolute;inset:0}
+</style></head><body><div id="palco"><canvas id="tela" width="1080" height="1920"></canvas></div>
+<script src="audio/voz.js"></script><script src="../../motor/base.js"></script><script src="../../motor/letras.js"></script><script src="../../motor/formas.js"></script><script src="../../motor/torno.js"></script>
+<script src="filme.js"></script><script src="../../motor/toca.js"></script></body></html>

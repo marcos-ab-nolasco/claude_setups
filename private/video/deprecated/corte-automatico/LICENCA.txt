@@ -1,0 +1,43 @@
+LUZ, CÂMERA, PROMPT: LICENÇA DE USO (versão 1.1)
+Licenciante: o vendedor identificado no recibo da sua compra.
+
+1. O QUE VOCÊ PODE FAZER
+   - Instalar e usar estas skills nos seus computadores, para você ou para a sua empresa.
+   - Usar os vídeos que fizer com elas como quiser, inclusive para vender, anunciar e
+     entregar a clientes. Os vídeos são seus. Não precisa dar crédito.
+   - Modificar as skills para o seu próprio uso.
+
+2. O QUE VOCÊ NÃO PODE FAZER
+   - Revender, emprestar, compartilhar, publicar ou distribuir as skills, ou partes delas,
+     modificadas ou não, de graça ou pagas. Isso inclui cursos, packs, templates, grupos
+     e repositórios públicos.
+   - Dizer que você criou as skills.
+   - Apagar ou trocar os códigos que identificam a sua cópia. Cada cópia do pack leva, em
+     vários arquivos, códigos ligados ao número do pedido, sem nenhum dado pessoal. Se uma
+     cópia aparecer à venda ou publicada, eles mostram de qual compra ela saiu.
+
+3. COMPONENTES DE TERCEIROS
+   - As fontes são livres (SIL Open Font License 1.1 ou Apache 2.0). Os textos das licenças
+     acompanham cada skill. Você pode usá-las nos seus vídeos.
+   - Os efeitos da pasta "sons" são próprios do pack ou de domínio público (CC0), salvo
+     quando um arquivo CREDITOS.md disser outra coisa. Uso livre nos seus vídeos.
+   - O código da pasta "kit" da skill produto-3d trabalha dentro do Blender e segue a mesma
+     licença dele, a GNU GPL 3.0 ou posterior (o texto está em kit/licencas). Para esse código,
+     a GPL vale no lugar das seções 1 e 2: você pode copiar, mudar e distribuir, mantendo a
+     mesma licença. O resto do pack, inclusive os textos dessa skill, segue esta licença.
+     As imagens, os vídeos e os arquivos 3D que você faz são seus.
+   - Os programas baixados na instalação (puppeteer-core, ffmpeg, Blender, Whisper, OpenCV e
+     outros) vêm dos seus próprios distribuidores, sob as licenças deles.
+
+4. RESPONSABILIDADE
+   - Você responde pelo conteúdo que usa como referência e pelo que publica. As skills
+     ensinam linguagem e técnica: não use marca, música, imagem ou voz de outra pessoa
+     sem direito de uso.
+   - O resultado depende do material, do pedido e do plano do Claude que você usa.
+     As skills não garantem visualizações, vendas nem resultado específico.
+   - Este produto é independente. Não é feito, vendido nem endossado pela Anthropic.
+     Claude é marca da Anthropic.
+
+5. SEUS DIREITOS
+   - Nada aqui diminui os direitos do Código de Defesa do Consumidor, incluindo o de se
+     arrepender da compra em até 7 dias. O prazo e o contato estão no recibo.

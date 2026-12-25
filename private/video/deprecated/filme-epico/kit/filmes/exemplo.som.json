@@ -1,0 +1,23 @@
+{
+  "duracao": 26,
+  "lufs": -14,
+  "musica": { "arquivo": "saida/trilha.wav", "db": 0, "some": 1.2 },
+  "efeitos": [
+    { "t": 0.10, "som": "swish", "db": -3 },
+    { "t": 0.62, "som": "digitar", "db": -9, "pico": false },
+    { "t": 2.72, "som": "clique", "db": -2 },
+    { "t": 3.45, "som": "whoosh_longo", "db": -5 },
+    { "t": 7.30, "som": "whoosh_curto", "db": -6 },
+    { "t": 8.10, "som": "pop_grave", "db": -6 },
+    { "t": 9.30, "som": "swish", "db": -6 },
+    { "t": 11.40, "som": "whoosh_longo", "db": -6 },
+    { "t": 16.00, "som": "flash", "db": -4 },
+    { "t": 17.00, "som": "impacto", "db": -3 },
+    { "t": 18.00, "som": "boom", "db": -1 },
+    { "t": 18.02, "som": "impacto", "db": -1 },
+    { "t": 18.35, "som": "whoosh_longo", "db": -3 },
+    { "t": 20.45, "som": "swish", "db": -6 },
+    { "t": 22.45, "som": "swish", "db": -6 },
+    { "t": 24.00, "som": "impacto", "db": -1 }
+  ]
+}

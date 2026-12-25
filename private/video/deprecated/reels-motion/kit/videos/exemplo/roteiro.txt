@@ -1,0 +1,10 @@
+# Uma frase por linha. "@4.15" marca o segundo em que a frase começa: é o que casa a voz com a tabela T do filme.js.
+@0.10 Toda ideia começa num ponto.
+@2.25 Ele vira um botão.
+@4.15 Um gráfico.
+@6.00 Um relógio.
+@8.05 Uma música.
+@9.95 Um lugar.
+@11.95 Um produto.
+@13.95 Tudo num movimento só,
+@15.55 no estilo da sua marca.
