@@ -1,0 +1,559 @@
+{
+ "bumbo": {
+  "808": [
+   {
+    "arquivo": "bumbo/808_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "bumbo/808_2.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "bumbo/808_3.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "acustico": [
+   {
+    "arquivo": "bumbo/acustico_1.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "bumbo/acustico_2.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "bumbo/acustico_3.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "bumbo/acustico_4.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   }
+  ],
+  "clube": [
+   {
+    "arquivo": "bumbo/clube_1.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0) + Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "bumbo/clube_2.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0) + Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "bumbo/clube_3.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0) + Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "bumbo/clube_4.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0) + Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "soul": [
+   {
+    "arquivo": "bumbo/soul_1.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "bumbo/soul_2.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "bumbo/soul_3.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "bumbo/soul_4.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   }
+  ],
+  "orquestra": [
+   {
+    "arquivo": "bumbo/orquestra_1.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "bumbo/orquestra_2.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   }
+  ]
+ },
+ "808": {
+  "808": [
+   {
+    "arquivo": "808/808_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)",
+    "nota": 31.41
+   },
+   {
+    "arquivo": "808/808_2.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)",
+    "nota": 31.41
+   },
+   {
+    "arquivo": "808/808_3.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)",
+    "nota": 31.28
+   }
+  ]
+ },
+ "caixa": {
+  "808": [
+   {
+    "arquivo": "caixa/808_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "caixa/808_2.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "caixa/808_3.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "acustica": [
+   {
+    "arquivo": "caixa/acustica_1.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/acustica_2.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/acustica_3.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/acustica_4.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   }
+  ],
+  "grande": [
+   {
+    "arquivo": "caixa/grande_1.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/grande_2.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/grande_3.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/grande_4.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   }
+  ],
+  "seca": [
+   {
+    "arquivo": "caixa/seca_1.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/seca_2.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/seca_3.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/seca_4.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   }
+  ],
+  "soul": [
+   {
+    "arquivo": "caixa/soul_1.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/soul_2.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/soul_3.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "caixa/soul_4.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   }
+  ],
+  "aro": [
+   {
+    "arquivo": "caixa/aro_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ]
+ },
+ "palma": {
+  "palmas": [
+   {
+    "arquivo": "palma/palmas_1.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/palmas_2.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/palmas_3.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/palmas_4.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/palmas_5.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   }
+  ],
+  "uma": [
+   {
+    "arquivo": "palma/uma_1.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/uma_2.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/uma_3.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/uma_4.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/uma_5.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "palma/uma_6.flac",
+    "fonte": "Frankensnare, Karoryfer Samples (CC0)"
+   }
+  ],
+  "808": [
+   {
+    "arquivo": "palma/808_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "grupo": [
+   {
+    "arquivo": "palma/grupo_1.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "palma/grupo_2.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "palma/grupo_3.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "palma/grupo_4.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "palma/grupo_5.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "palma/grupo_6.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   }
+  ]
+ },
+ "chimbal": {
+  "808": [
+   {
+    "arquivo": "chimbal/808_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "acustico": [
+   {
+    "arquivo": "chimbal/acustico_1.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_2.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_3.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_4.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_5.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_6.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_7.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/acustico_8.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   }
+  ],
+  "soul": [
+   {
+    "arquivo": "chimbal/soul_1.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/soul_2.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/soul_3.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "chimbal/soul_4.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   }
+  ]
+ },
+ "aberto": {
+  "808": [
+   {
+    "arquivo": "aberto/808_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "aberto/808_2.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "acustico": [
+   {
+    "arquivo": "aberto/acustico_1.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "aberto/acustico_2.flac",
+    "fonte": "The Hat With The Phat, Karoryfer Samples (CC0)"
+   }
+  ],
+  "soul": [
+   {
+    "arquivo": "aberto/soul_1.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "aberto/soul_2.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "aberto/soul_3.flac",
+    "fonte": "Gogodze Phu Vol. II, Karoryfer Samples (CC0)"
+   }
+  ]
+ },
+ "perc": {
+  "conga": [
+   {
+    "arquivo": "perc/conga_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)",
+    "nota": 55.38
+   },
+   {
+    "arquivo": "perc/conga_2.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)",
+    "nota": 61.23
+   },
+   {
+    "arquivo": "perc/conga_3.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)",
+    "nota": 67.88
+   }
+  ],
+  "sino": [
+   {
+    "arquivo": "perc/sino_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "estalo": [
+   {
+    "arquivo": "perc/estalo_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   },
+   {
+    "arquivo": "perc/estalo_2.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "maraca": [
+   {
+    "arquivo": "perc/maraca_1.flac",
+    "fonte": "Roland TR-808, gravada por Michael Fischer (CC0)"
+   }
+  ],
+  "ferro": [
+   {
+    "arquivo": "perc/ferro_1.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "perc/ferro_2.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   }
+  ]
+ },
+ "tom": {
+  "tom": [
+   {
+    "arquivo": "tom/tom_1.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)",
+    "nota": 39.53
+   },
+   {
+    "arquivo": "tom/tom_2.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)",
+    "nota": 39.53
+   },
+   {
+    "arquivo": "tom/tom_3.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)",
+    "nota": 35.25
+   },
+   {
+    "arquivo": "tom/tom_4.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)",
+    "nota": 35.25
+   }
+  ],
+  "timpano": [
+   {
+    "arquivo": "tom/timpano_1.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)",
+    "nota": 42.63
+   },
+   {
+    "arquivo": "tom/timpano_2.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)",
+    "nota": 45.82
+   }
+  ]
+ },
+ "prato": {
+  "ataque": [
+   {
+    "arquivo": "prato/ataque_1.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   },
+   {
+    "arquivo": "prato/ataque_2.flac",
+    "fonte": "Big Rusty Drums, Karoryfer Samples (CC0)"
+   }
+  ],
+  "gongo": [
+   {
+    "arquivo": "prato/gongo_1.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   }
+  ]
+ },
+ "subida": {
+  "prato": [
+   {
+    "arquivo": "subida/prato_1.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   },
+   {
+    "arquivo": "subida/prato_2.flac",
+    "fonte": "VCSL, Versilian Studios (CC0)"
+   }
+  ]
+ },
+ "piano": {
+  "piano": [
+   {
+    "arquivo": "piano/piano_1.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 45
+   },
+   {
+    "arquivo": "piano/piano_2.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 57
+   },
+   {
+    "arquivo": "piano/piano_3.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 69
+   },
+   {
+    "arquivo": "piano/piano_4.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 81
+   },
+   {
+    "arquivo": "piano/piano_5.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 93
+   },
+   {
+    "arquivo": "piano/piano_6.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 49
+   },
+   {
+    "arquivo": "piano/piano_7.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 61
+   },
+   {
+    "arquivo": "piano/piano_8.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 73
+   },
+   {
+    "arquivo": "piano/piano_9.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 85
+   },
+   {
+    "arquivo": "piano/piano_10.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 53
+   },
+   {
+    "arquivo": "piano/piano_11.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 65
+   },
+   {
+    "arquivo": "piano/piano_12.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 77
+   },
+   {
+    "arquivo": "piano/piano_13.flac",
+    "fonte": "Upright Piano (Knight), VCSL, Versilian Studios (CC0)",
+    "nota": 89
+   }
+  ]
+ }
+}

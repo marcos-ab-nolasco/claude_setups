@@ -1,0 +1,11 @@
+// Prepara uma gravação para o motor: node ferramentas/extrai.mjs clipe.mov nome [--de 12.4] [--ate 18] [--lado 1600]
+// Vira quadros/nome/0000.jpg ... a 30 por segundo, e entra em quadros/catalogo.js. HDR do celular é convertido para cor normal.
+import { acha, apaga, argumentos, RAIZ } from "./comum.mjs"; import { spawnSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path";
+const a = argumentos(), [arq, id] = a._; if (!arq || !/^[\w-]+$/.test(id || "")) { console.error("uso: node ferramentas/extrai.mjs clipe.mov nome [--de s] [--ate s] [--lado 1600]"); process.exit(1); }
+const d = path.join(RAIZ, "quadros", id), lado = +(a.lado || 1600), de = +(a.de || 0); apaga(d); fs.mkdirSync(d, { recursive: true });
+const tr = (spawnSync(acha("ffprobe"), ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer", "-of", "csv=p=0", arq], { encoding: "utf8" }).stdout || "").trim(), hdr = /arib-std-b67|smpte2084/.test(tr);
+const temZ = /\bzscale\b/.test(spawnSync(acha("ffmpeg"), ["-hide_banner", "-filters"], { encoding: "utf8" }).stdout || ""); if (hdr && !temZ) console.log("Aviso: o clipe é HDR e este ffmpeg não tem zscale; a cor pode sair lavada. Grave com HDR desligado ou use um ffmpeg completo.");
+const vf = [`fps=30`, `scale='if(gt(iw,ih),-2,${lado})':'if(gt(iw,ih),${lado},-2)':flags=lanczos`, ...(hdr && temZ ? ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=hable:desat=0", "zscale=t=bt709:m=bt709:r=pc", "format=yuvj444p"] : [])].join(",");
+const r = spawnSync(acha("ffmpeg"), ["-y", "-loglevel", "error", "-ss", String(de), ...(a.ate ? ["-t", String(+a.ate - de)] : []), "-i", arq, "-vf", vf, "-q:v", "2", "-start_number", "0", path.join(d, "%04d.jpg")], { stdio: "inherit" }); if (r.status !== 0) process.exit(1);
+const cat = {}; for (const k of fs.readdirSync(path.join(RAIZ, "quadros"))) { const p = path.join(RAIZ, "quadros", k); if (fs.statSync(p).isDirectory()) cat[k] = { n: fs.readdirSync(p).filter((f) => f.endsWith(".jpg")).length }; }
+fs.writeFileSync(path.join(RAIZ, "quadros", "catalogo.js"), "window.QUADROS = " + JSON.stringify(cat, null, 1) + ";\n"); console.log(`quadros/${id}: ${cat[id].n} quadros${hdr ? " (HDR convertido)" : ""}`);

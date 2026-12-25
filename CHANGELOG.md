@@ -39,7 +39,7 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 
 ### Skills privadas no `setup-claude`
 
-- **`private/`** (no `.gitignore`): skills que não podem ser publicadas ficam em `private/<grupo>/skills/`, com git próprio e sem remote. O `build.sh` e as árvores `.claude_*` não as incluem.
+- **`private/`**: skills que não podem ser publicadas ficam em `private/<grupo>/skills/`, só em branch local, sem push. O `build.sh` e as árvores `.claude_*` não as incluem.
 - **`setup-claude`** as oferece só em projeto pessoal e as liga por link simbólico, com o link no `.git/info/exclude` do alvo. O fluxo de atualizar não as trata como removidas.
 
 ### Skill `contraexemplo`

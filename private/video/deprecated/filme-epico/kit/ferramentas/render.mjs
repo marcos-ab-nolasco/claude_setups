@@ -1,0 +1,24 @@
+// Vídeo final: node ferramentas/render.mjs saida/filme.mp4 --filme exemplo [--de 0] [--ate 10] [--formato 16x9] [--som saida/mix.wav] [--processos 3] [--crf 15]
+// Páginas em HTML/CSS: --pagina caminho.html no lugar de --filme, e --obturador 4 para borrão de movimento real (4 subquadros por quadro, obturador de 180°).
+// Páginas que aceitam: --amostras 10 --fps 30 (rápido, para conferir) e --dados arquivo.json (guarda window.__dados; com --so-dados, não desenha).
+// Desenha cada quadro no Chrome e entrega ao ffmpeg. Não grava a tela: por isso nunca perde quadro, em qualquer computador.
+import { abre, acha, apaga, argumentos, pastaTemp, RAIZ } from "./comum.mjs"; import { spawn, spawnSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { once } from "node:events"; import { fileURLToPath } from "node:url";
+const a = argumentos(), eu = fileURLToPath(import.meta.url);
+if (a.parte !== undefined) {
+  const { p, info, erros, fecha } = await abre({ filme: a.filme, formato: a.formato, pagina: a.pagina, extra: { amostras: a.amostras, fps: a.fps } }), i0 = +a.i0, i1 = +a.i1, sub = Math.max(1, +(a.obturador || 1)), mistura = sub > 1 ? `format=gbrp12le,tmix=frames=${sub},select=eq(mod(n\\,${sub})\\,${sub - 1}),setpts=N/(${info.fps}*TB),` : "";
+  const ff = spawn(acha("ffmpeg"), ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", String(info.fps * sub), "-i", "-", "-vf", mistura + "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709", "-r", String(info.fps), "-c:v", "libx264", "-preset", "medium", "-crf", String(a.crf), "-g", String(info.fps), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", a.saida], { stdio: ["pipe", "inherit", "inherit"] });
+  const cli = await p.createCDPSession(); let ok = true;
+  try { for (let i = i0; i < i1; i++) { for (let s = 0; s < sub; s++) { await p.evaluate((t) => window.__render(t), (i + s / sub / 2) / info.fps); const { data } = await cli.send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true }); if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain"); } if ((i - i0) % 30 === 0) console.log(`parte ${a.parte}: ${i - i0}/${i1 - i0}`); } } catch (e) { ok = false; console.error("parte " + a.parte + " parou:", String(e).slice(0, 800)); }
+  ff.stdin.end(); await once(ff, "close"); await fecha(); if (erros.length) { console.error([...new Set(erros)].slice(0, 4).join("\n")); ok = false; } process.exit(ok ? 0 : 1);
+}
+const out = path.resolve(a._[0] || path.join(RAIZ, "saida", (a.filme || "exemplo") + ".mp4")); fs.mkdirSync(path.dirname(out), { recursive: true });
+const { p, info, fecha } = await abre({ filme: a.filme, formato: a.formato, pagina: a.pagina, extra: { amostras: a.amostras, fps: a.fps } }); if (a.dados) { fs.mkdirSync(path.dirname(path.resolve(a.dados)), { recursive: true }); fs.writeFileSync(a.dados, JSON.stringify(await p.evaluate(() => window.__dados || null))); } await fecha(); if (a["so-dados"]) process.exit(0);
+const de = +(a.de || 0), ate = Math.min(+(a.ate || info.duracao), info.duracao), n0 = Math.round(de * info.fps), n1 = Math.round(ate * info.fps), np = Math.max(1, Math.min(+(a.processos || Math.min(3, Math.ceil(os.cpus().length / 4))), n1 - n0)), d = pastaTemp("filme"), t0 = Date.now();
+console.log(`${info.largura}x${info.altura}, ${info.fps} quadros/s, ${n1 - n0} quadros em ${np} processo(s)`);
+const c = Array.from({ length: np + 1 }, (_, i) => Math.round(n0 + (n1 - n0) * i / np)), extra = (k) => a[k] ? ["--" + k, String(a[k])] : [];
+const fim = await Promise.all(Array.from({ length: np }, async (_, i) => { const f = spawn(process.execPath, [eu, "--parte", String(i), "--i0", String(c[i]), "--i1", String(c[i + 1]), "--crf", String(a.crf || 15), "--saida", path.join(d, i + ".mp4"), ...extra("filme"), ...extra("formato"), ...extra("pagina"), ...extra("obturador"), ...extra("amostras"), ...extra("fps")], { stdio: "inherit" }); return (await once(f, "close"))[0]; }));
+if (fim.some(Boolean)) { console.error("Uma das partes falhou; veja o erro acima. Os pedaços prontos ficaram em " + d); process.exit(1); }
+fs.writeFileSync(path.join(d, "l.txt"), fim.map((_, i) => `file '${i}.mp4'`).join("\n")); const som = a.som ? path.resolve(String(a.som)) : null;
+const r = spawnSync(acha("ffmpeg"), ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(d, "l.txt"), ...(som ? ["-ss", String(de), "-t", String((n1 - n0) / info.fps), "-i", som, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "320k"] : []), "-c:v", "copy", "-movflags", "+faststart", out], { stdio: "inherit" });
+if (r.status !== 0) process.exit(1); apaga(d); console.log("pronto:", out, `(${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+// id 68376fac26

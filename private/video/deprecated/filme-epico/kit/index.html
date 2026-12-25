@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Filme</title><style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(fontes/Inter-VF.ttf)}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(fontes/JetBrainsMono-400.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+#q{position:relative;overflow:hidden;background:#000;color:#F5F3EF;-webkit-font-smoothing:antialiased}
+#gl{position:absolute;left:0;top:0}
+.c{position:absolute;left:0;white-space:pre;line-height:1;visibility:hidden}
+</style></head><body><div id="q"><canvas id="gl"></canvas><div id="ui"></div></div>
+<script>
+// ?filme=nome carrega filmes/nome.js (o padrão é o exemplo). &formato=16x9 troca o quadro.
+const P = new URLSearchParams(location.search), NOME = (P.get("filme") || "exemplo").replace(/[^\w-]/g, ""), por = (s) => document.write(`<script src="${s}"><\/script>`);
+por(`filmes/${NOME}.config.js`);
+por("quadros/catalogo.js"); por("dados/terra.js");
+</script>
+<script>
+window.FILME = window.FILME || {}; if (P.get("formato") === "16x9") Object.assign(FILME, { largura: 1920, altura: 1080 }); if (P.get("formato") === "9x16") Object.assign(FILME, { largura: 1080, altura: 1920 });
+for (const k of ["q", "gl"]) { const e = document.getElementById(k), w = FILME.largura || 1080, h = FILME.altura || 1920; if (k === "gl") { e.width = w; e.height = h; } e.style.width = w + "px"; e.style.height = h + "px"; }
+for (const d of FILME.dados || []) por(d);                       // modelos seus: FILME.dados = ["dados/meu.js"]
+for (const s of ["motor/lib", "motor/motor", "motor/texto", "motor/formas", "motor/objetos", "motor/nuvem", "cenas/agua", "cenas/formas", "cenas/prompt", "cenas/noite", "cenas/clipe", "cenas/titulo", "filmes/" + NOME, "motor/filme"]) por(s + ".js");
+</script></body></html>

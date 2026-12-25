@@ -1,0 +1,14 @@
+O que está nesta pasta kit/ é software livre, sob a GNU General Public License, versão 3 ou
+posterior (GPL-3.0-or-later). O texto completo está em GPL-3.0.txt.
+
+Por quê: estes programas rodam dentro do Blender e usam a API dele, e o Blender pede que
+programas assim, quando distribuídos, usem uma licença compatível com a GPL.
+
+Na prática:
+- você pode usar, mudar e passar adiante os arquivos desta pasta kit/, mantendo esta licença;
+- as imagens, os vídeos e os arquivos 3D que você criar são seus, sem nenhuma obrigação;
+- vale só para kit/. O SKILL.md, a pasta references/ e as outras skills seguem a licença
+  do pack (LICENCA.txt).
+
+A fonte Inter, em kit/fontes/, usa a SIL Open Font License 1.1 (OFL-inter.txt).
+Sem garantia de nenhum tipo, na extensão permitida pela lei.

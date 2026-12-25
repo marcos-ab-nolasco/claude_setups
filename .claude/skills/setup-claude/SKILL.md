@@ -25,7 +25,7 @@ grupo de workflow `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `impl
 (todos os stacks) · `langchain-agentic`, `event-driven-arch` (só `py`/`fullstack`).
 O stack `infra` não tem skills opcionais de backend.
 
-Skills privadas: `private/<grupo>/skills/` (fora do git desta biblioteca; pode não existir).
+Skills privadas: `private/<grupo>/skills/` (só em branch local, sem push; pode não existir).
 Só em projeto **pessoal**, qualquer stack. Entram por link simbólico, nunca por cópia: a
 licença delas proíbe publicar, e o link mantém um `.venv` só. `private/*/deprecated/` não se oferece.
 
