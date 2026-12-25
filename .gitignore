@@ -3,3 +3,6 @@ guia.pdf
 guide.md
 .claude/settings.local.json
 cool_repos
+
+# Skills locais que nao podem ser publicadas (repo git proprio, sem remote)
+private/

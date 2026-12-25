@@ -25,6 +25,10 @@ grupo de workflow `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `impl
 (todos os stacks) · `langchain-agentic`, `event-driven-arch` (só `py`/`fullstack`).
 O stack `infra` não tem skills opcionais de backend.
 
+Skills privadas: `private/<grupo>/skills/` (fora do git desta biblioteca; pode não existir).
+Só em projeto **pessoal**, qualquer stack. Entram por link simbólico, nunca por cópia: a
+licença delas proíbe publicar, e o link mantém um `.venv` só. `private/*/deprecated/` não se oferece.
+
 ## Formato das instruções
 
 | Formato | Arquivo | Conteúdo |
@@ -117,6 +121,10 @@ AskUserQuestion (multi-select, skip se `js` ou `infra`) — Python ou Fullstack:
 - LangChain / RAG / agents (`langchain-agentic`)
 - Event-driven architecture (`event-driven-arch`)
 
+Projeto pessoal, se `ls -d private/*/skills/*/ 2>/dev/null` listar algo: AskUserQuestion
+(single-select) por grupo: "Skills privadas de `<grupo>`?" Nenhuma / Todas / Escolher. Em
+"Escolher", liste os nomes no texto e peça quais. Ligue as escolhidas no [N6](#n6-remover-o-que-não-se-aplica).
+
 ### N5. Montar a config
 
 Formato `claude`:
@@ -154,6 +162,17 @@ Formato `claude`: usar Edit tool para remover as linhas correspondentes em `<tar
 Se todo o grupo de workflow (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `wayfinder`) for removido, remover também a subseção `### Workflow (opcional)`.
 Se ambas as backend skills forem removidas, remover a subseção final (`### Python` / `### Backend (Python/FastAPI)`).
 Formato `agents`: não há catálogo de skills, basta o `rm -rf`.
+
+Skills privadas escolhidas, uma a uma (depois do build, que recria `skills/`):
+
+```bash
+ln -sfn "$PWD/private/<grupo>/skills/<skill>" <target>/.claude/skills/<skill>
+ex=$(git -C <target> rev-parse --path-format=absolute --git-path info/exclude 2>/dev/null) && \
+  { grep -qxF "/.claude/skills/<skill>" "$ex" 2>/dev/null || echo "/.claude/skills/<skill>" >> "$ex"; }
+```
+
+O `info/exclude` tira o link do git do alvo. Alvo que ainda não é repo git: avise no relatório
+que o link não deve ser commitado. Não entram no catálogo do `CLAUDE.md`.
 
 ### N7. Compor o AGENTS.md (só `agents`)
 
@@ -255,6 +274,8 @@ conteúdo divergente. Categorizar o output do `diff -rq` em:
 - **Removidas** — "Only in <target>/..." no nível de skill (dir inteiro só no projeto)
 - **Com drift** — "Files ... differ" ou `.md` órfãos dentro de uma skill presente nos dois
 - **Idênticas** — não aparecem no diff: não tocar
+- **Privadas** — links para `private/` (`find <target>/.claude/skills -maxdepth 1 -type l`): saem
+  como "Only in <target>", mas não são "Removidas". Já estão atualizadas: não tocar
 
 Compare também as seções do build: `## Behavior` sempre, `## Work conventions` em projeto de trabalho.
 
@@ -272,6 +293,7 @@ AskUserQuestion (multi-select):
 - **Skills ausentes da referência — remover?**
 - **Skills com drift de conteúdo — atualizar pra versão atual?** (substitui o dir
   inteiro: atualiza SKILL.md e remove `.md` órfãos que migraram pra outras skills)
+- **Skills privadas ainda não ligadas — ligar?** (só projeto pessoal; pergunta do [N4](#n4-skills-opcionais), comando do [N6](#n6-remover-o-que-não-se-aplica))
 - **Seção `## Behavior` ausente ou divergente — trocar pela do build?**
 - **Seção `## Work conventions` ausente ou divergente — trocar pela do build?** (só projeto de trabalho)
 

@@ -37,6 +37,11 @@ Não há mais `commands/` nem `agents/` (removidos em `9b0247c`).
 
 - **`mr`** (user-invoked): a variante GitLab do `pr`. Lê o template em `.gitlab/merge_request_templates/` (o `Default.md`, ou o único arquivo da pasta) e preenche o template com o diff até o branch alvo. Põe no corpo três coisas: uma view, a evidência (antes e depois) e o merge danger. Depois roda o `trim`, reescreve a prosa em português (ASD-STE100 + Zinsser), faz o push sem force e abre o MR como **draft**. Se o branch já tem MR aberto, a skill troca só a descrição. Veio de uma cópia local de projeto, sem mudanças. Entra no `_core`, então vale para os quatro stacks.
 
+### Skills privadas no `setup-claude`
+
+- **`private/`** (no `.gitignore`): skills que não podem ser publicadas ficam em `private/<grupo>/skills/`, com git próprio e sem remote. O `build.sh` e as árvores `.claude_*` não as incluem.
+- **`setup-claude`** as oferece só em projeto pessoal e as liga por link simbólico, com o link no `.git/info/exclude` do alvo. O fluxo de atualizar não as trata como removidas.
+
 ### Skill `contraexemplo`
 
 - **`contraexemplo`** (user-invoked): trata uma regra de negócio que chega pronta (ticket, áudio, planilha) como hipótese e tenta derrubá-la. Ela fixa a regra como fórmula sobre campos conferidos na fonte e nomeia o invariante do domínio sem usar palavras da regra. Depois deriva as condições em que regra e invariante coincidem e calcula um contraexemplo com números para cada condição. Reporta quem perde e o teste que separa a regra do invariante. Funciona antes ou depois da implementação.
