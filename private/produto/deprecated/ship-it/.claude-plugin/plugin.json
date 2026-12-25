@@ -1,0 +1,10 @@
+{
+  "name": "ship-it",
+  "description": "Harness-agnostic idea-to-merged-PR pipeline — runs on any coding agent: groundwork, make-guidelines, create-product, create-tasks, do-task, watch-pr, chaos-engineering, watch-health.",
+  "version": "1.2.0",
+  "author": {
+    "name": "Samuel Santos"
+  },
+  "homepage": "https://github.com/samsantosb/ship-it",
+  "repository": "https://github.com/samsantosb/ship-it"
+}
